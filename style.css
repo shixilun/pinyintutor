@@ -741,6 +741,12 @@ body {
   font-weight: normal;
 }
 
+/* GFM requires a header row; a header of all-empty cells (| | |) means
+   "no header", so don't draw it. */
+.lessons-content table:not(.zy-group) thead:not(:has(th:not(:empty))) {
+  display: none;
+}
+
 /* <pydecomposition> / <zydecomposition>: everything centered; syllable
    and initial span two rows and sit at the top of them. The body cells'
    font comes from .py / .zy. */

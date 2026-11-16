@@ -3,11 +3,13 @@
 // syllable text or a generic speaker icon — the icon mode exists so a grid
 // of these can be tested/laid out without depending on real lesson content
 // naming a specific syllable to look at. A `label`, if given, is shown in
-// place of the syllable text.
-function createListenButton(syllable, { showIcon = false, label = null } = {}) {
+// place of the syllable text. `square` makes the button 44px wide instead
+// of 112px — room for about 3 characters, meant for short labels like a
+// single initial.
+function createListenButton(syllable, { showIcon = false, label = null, square = false } = {}) {
   const button = document.createElement('button');
   button.type = 'button';
-  button.className = 'listen-btn';
+  button.className = square ? 'listen-btn listen-btn-square' : 'listen-btn';
   button.title = 'click to hear';
   button.addEventListener('click', () => playSyllable(syllable));
 
@@ -478,13 +480,15 @@ function hydrateSyllablePlayer(el) {
 // buttons. `icon` is a boolean-presence attribute: present shows the
 // generic speaker icon on every button, absent (the default) shows the
 // syllable text. label="mystery" shows that text instead, on every
-// button; `icon` wins if both are given.
+// button; `icon` wins if both are given. `square` (boolean-presence)
+// makes every button 44×44 instead of 112×44, for short labels.
 function hydrateListen(el) {
   const syllables = el.getAttribute('syl').trim().split(/\s+/);
   const showIcon = el.hasAttribute('icon');
   const label = el.getAttribute('label');
-  console.log('<listen> syl:', syllables, 'icon:', showIcon, 'label:', label);
-  const grid = createListenGrid(syllables, { showIcon, label });
+  const square = el.hasAttribute('square');
+  console.log('<listen> syl:', syllables, 'icon:', showIcon, 'label:', label, 'square:', square);
+  const grid = createListenGrid(syllables, { showIcon, label, square });
   el.replaceWith(grid.element);
 }
 

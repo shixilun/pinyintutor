@@ -189,6 +189,12 @@ body {
   background: #e4e4e4;
 }
 
+/* <listen square>: same height, square, for short labels like an
+   initial. Widest initial ("ch") is ~23px of the 34px inside. */
+.listen-btn-square {
+  width: 44px;
+}
+
 .listen-grid {
   display: flex;
   flex-wrap: wrap;

@@ -500,8 +500,8 @@ function hydrateToneRows(el) {
   el.replaceWith(rows.element);
 }
 
-// The i, f and exclude attributes shared by <initialfinal> and
-// <ifspelltest>: initials; finals written as they are with no initial
+// The i, f and exclude attributes shared by <initialfinal>, <ifspelltest>
+// and <initialtest>: initials; finals written as they are with no initial
 // (yan, wan, ying), or -i for the final of zhi chi shi ri zi ci si (which
 // splitrawsyl() writes (-i)); and, optionally, toneless syllables to leave out,
 // such as bo po mo fo before that spelling has been taught. Returns the
@@ -757,6 +757,99 @@ function hydrateIfSpellTest(el) {
   updateScore();
 }
 
+// <initialtest i="z c s" f="a e ai"></initialtest> — a quiz on
+// hearing initials, with the same attributes as <initialfinal>. Each
+// question is a syllable behind an icon-only listen button, heard as often
+// as the learner likes; below it, one square button per initial in i.
+// Clicking one answers: the listen button reveals the syllable, a green ✓
+// appears under the right initial and, if the choice was wrong, a red ✗
+// under the chosen one. Only that first click counts; the square buttons
+// do nothing more until Try Next Syllable. Questions are drawn like
+// <ifspelltest>'s: no repeats until every pair has come up in every tone.
+function hydrateInitialTest(el) {
+  const attrs = readInitialFinalAttrs(el, 'initialtest');
+  if (!attrs) return;
+  const { initials, finalsFor } = attrs;
+  const pool = initials.flatMap((initial) => finalsFor.get(initial)
+    .flatMap((final) => [1, 2, 3, 4].map((tone) => ({ initial, final, tone }))));
+  const state = { bag: [], current: null, answered: false, correct: 0, total: 0 };
+
+  // Rebuilt each question, like <dictation>'s: a listen button's syllable
+  // is fixed at creation.
+  const listenSlot = document.createElement('span');
+  let listenButton = null;
+
+  // The answer buttons borrow the square listen button's look, though
+  // they choose rather than play. Each sits above a fixed-height slot for
+  // its mark, so a mark appearing never shifts anything.
+  const choices = document.createElement('div');
+  choices.className = 'initial-test-choices';
+  const marks = new Map();
+  initials.forEach((initial) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'listen-btn listen-btn-square';
+    button.textContent = initial;
+    button.addEventListener('click', () => answer(initial));
+    const mark = document.createElement('span');
+    mark.className = 'initial-test-mark';
+    marks.set(initial, mark);
+    const choice = document.createElement('div');
+    choice.className = 'initial-test-choice';
+    choice.append(button, mark);
+    choices.append(choice);
+  });
+
+  const nextButton = document.createElement('button');
+  nextButton.type = 'button';
+  nextButton.textContent = 'Try Next Syllable';
+
+  const score = document.createElement('div');
+  score.className = 'quiz-score';
+
+  function updateScore() {
+    const pct = state.total ? Math.round((state.correct / state.total) * 100) : 0;
+    score.textContent = `Score: ${state.correct}/${state.total} (${pct}%)`;
+  }
+
+  function setMark(initial, text, kind) {
+    const mark = marks.get(initial);
+    mark.textContent = text;
+    mark.className = kind ? `initial-test-mark ${kind}` : 'initial-test-mark';
+  }
+
+  function nextQuestion() {
+    if (state.bag.length === 0) state.bag = shuffle(pool);
+    const { initial, final, tone } = state.bag.pop();
+    state.current = { initial, syl: addtone(initialfinal(initial, final), tone) };
+    state.answered = false;
+    listenButton = createListenButton(state.current.syl, { showIcon: true });
+    listenSlot.replaceChildren(listenButton.element);
+    initials.forEach((i) => setMark(i, '', null));
+  }
+
+  function answer(initial) {
+    if (state.answered) return;
+    state.answered = true;
+    state.total++;
+    listenButton.setShowIcon(false);
+    setMark(state.current.initial, '✓', 'right');
+    if (initial === state.current.initial) state.correct++;
+    else setMark(initial, '✗', 'wrong');
+    updateScore();
+  }
+
+  nextButton.addEventListener('click', nextQuestion);
+
+  const element = document.createElement('div');
+  element.className = 'initial-test';
+  element.append(listenSlot, choices, nextButton, score);
+  el.replaceWith(element);
+
+  updateScore();
+  nextQuestion();
+}
+
 // <dictation syl="pā tā" rawsyl="yi wu yu"></dictation> — a dictation quiz
 // over the combined pool: syl's syllables used as given, each of rawsyl's
 // expanded to all 4 tones. Either attribute alone is fine; at least one
@@ -918,6 +1011,7 @@ function hydratePage(root, namedSets) {
   root.querySelectorAll('tonerows').forEach(hydrateToneRows);
   root.querySelectorAll('initialfinal').forEach(hydrateInitialFinal);
   root.querySelectorAll('ifspelltest').forEach(hydrateIfSpellTest);
+  root.querySelectorAll('initialtest').forEach(hydrateInitialTest);
   root.querySelectorAll('dictation').forEach((el) => hydrateDictation(el, namedSets));
 }
 

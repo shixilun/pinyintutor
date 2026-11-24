@@ -500,27 +500,40 @@ function hydrateToneRows(el) {
   el.replaceWith(rows.element);
 }
 
+// Every final that fits at least one initial, written as with no initial,
+// in table order: the default when a tag's f is left out. ê, er and yo
+// combine with no initial, and neither do o (bo is b + wo) or weng (dong
+// is d + ong).
+const ALL_FINALS = [
+  'a', 'e', 'ai', 'ei', 'ao', 'ou', 'an', 'en', 'ang', 'eng', 'ong', '-i',
+  'yi', 'ya', 'ye', 'yao', 'you', 'yan', 'yin', 'yang', 'ying', 'yong',
+  'wu', 'wa', 'wo', 'wai', 'wei', 'wan', 'wen', 'wang',
+  'yu', 'yue', 'yuan', 'yun',
+];
+
 // The i, f and exclude attributes shared by <initialfinal>, <ifspelltest>
 // and <initialtest>: initials; finals written as they are with no initial
 // (yan, wan, ying), or -i for the final of zhi chi shi ri zi ci si (which
 // splitrawsyl() writes (-i)); and, optionally, toneless syllables to leave out,
-// such as bo po mo fo before that spelling has been taught. Returns the
-// initials and, for each one, the finals that fit it; or null, having
-// turned el into a red error.
+// such as bo po mo fo before that spelling has been taught. With no f, every
+// final in ALL_FINALS is offered. Returns the initials and, for each one,
+// the finals that fit it; or null, having turned el into a red error.
 //
 // A pair fits if it combines into a syllable that parse() accepts and
 // that splits back into the same initial and final, and that syllable
 // isn't excluded. parse() alone isn't enough: a slip like d + yu combines
 // into a real syllable (du, really d + wu). An initial with no final that
-// fits, a final with no initial that fits, or an excluded syllable that no
-// pair makes (likely a typo) is an error.
+// fits, a final given in f with no initial that fits, or an excluded
+// syllable that no pair makes (likely a typo) is an error. Finals from
+// ALL_FINALS aren't checked that way: most fit none of a tag's initials.
 function readInitialFinalAttrs(el, tag) {
   const split = (name) => (el.getAttribute(name) || '').trim().split(/\s+/).filter(Boolean);
   const initials = split('i');
-  const finals = split('f');
+  const givenFinals = split('f');
+  const finals = givenFinals.length > 0 ? givenFinals : ALL_FINALS;
   const excluded = split('exclude');
-  if (initials.length === 0 || finals.length === 0) {
-    renderTagError(el, `${tag} needs an i and an f attribute`);
+  if (initials.length === 0) {
+    renderTagError(el, `${tag} needs an i attribute`);
     return null;
   }
   const made = new Set();
@@ -534,7 +547,7 @@ function readInitialFinalAttrs(el, tag) {
   };
   const finalsFor = new Map(initials.map((i) => [i, finals.filter((f) => fits(i, f))]));
   const lonelyInitials = initials.filter((i) => finalsFor.get(i).length === 0);
-  const lonelyFinals = finals.filter((f) => !initials.some((i) => finalsFor.get(i).includes(f)));
+  const lonelyFinals = givenFinals.filter((f) => !initials.some((i) => finalsFor.get(i).includes(f)));
   const strayExcluded = excluded.filter((rawsyl) => !made.has(rawsyl));
   const problems = [];
   if (strayExcluded.length > 0) problems.push(`no pair makes excluded ${strayExcluded.join(', ')}`);

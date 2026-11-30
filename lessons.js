@@ -574,7 +574,20 @@ function readInitialFinalAttrs(el, tag) {
 // offers only the finals that fit it, so one tag can pair j with yu and
 // zh with wu (ju, zhu) without offering j + wu. Switching initials keeps
 // the chosen final if it still fits, otherwise blanks it.
-function hydrateInitialFinal(el) {
+//
+// The rows last until the learner deletes them: leaving the section and
+// coming back (say, after failing a quiz on what they'd practiced) brings
+// back the very same widget, rows, order, dropdowns and all, rather
+// than a fresh one. kept holds the section's built widgets in page order;
+// n is this tag's place among the section's <initialfinal> tags. A bare
+// fresh attribute (<initialfinal fresh ...>) opts out: that widget starts
+// over every time the section is shown, e.g. a how-to demo.
+function hydrateInitialFinal(el, kept, n) {
+  const fresh = el.hasAttribute('fresh');
+  if (kept[n] && !fresh) {
+    el.replaceWith(kept[n]);
+    return;
+  }
   const attrs = readInitialFinalAttrs(el, 'initialfinal');
   if (!attrs) return;
   const { initials, finalsFor } = attrs;
@@ -678,6 +691,7 @@ function hydrateInitialFinal(el) {
   element.className = 'initial-final';
   element.append(choice, rows);
   el.replaceWith(element);
+  if (!fresh) kept[n] = element;
 }
 
 // <ifspelltest i="d t" f="you wei"></ifspelltest> — a spelling quiz on
@@ -1051,7 +1065,9 @@ function hydrateHideable(el) {
   el.replaceWith(container);
 }
 
-function hydratePage(root, namedSets) {
+// kept is the section's store of widgets that outlive leaving it (see
+// hydrateInitialFinal), the same array every time the section is shown.
+function hydratePage(root, namedSets, kept) {
   root.querySelectorAll('py').forEach(hydratePy);
   root.querySelectorAll('zy').forEach(hydrateZy);
   const hasZyConverter = root.querySelector('zyconverter') !== null;
@@ -1067,7 +1083,7 @@ function hydratePage(root, namedSets) {
   root.querySelectorAll('syllableplayer').forEach(hydrateSyllablePlayer);
   root.querySelectorAll('listen').forEach(hydrateListen);
   root.querySelectorAll('tonerows').forEach(hydrateToneRows);
-  root.querySelectorAll('initialfinal').forEach(hydrateInitialFinal);
+  root.querySelectorAll('initialfinal').forEach((el, n) => hydrateInitialFinal(el, kept, n));
   root.querySelectorAll('ifspelltest').forEach(hydrateIfSpellTest);
   root.querySelectorAll('initialtest').forEach(hydrateInitialTest);
   root.querySelectorAll('dictation').forEach((el) => hydrateDictation(el, namedSets));
@@ -1212,13 +1228,14 @@ function saveScrollPosition(content) {
 
 function renderPageList(pageList, content, topic) {
   topic.pages.forEach((page) => {
+    const kept = [];
     const pageItem = document.createElement('div');
     pageItem.className = 'lessons-page';
     pageItem.textContent = page.title;
     pageItem.addEventListener('click', () => {
       saveScrollPosition(content);
       content.innerHTML = page.html;
-      hydratePage(content, topic.namedSets);
+      hydratePage(content, topic.namedSets, kept);
       setActivePage(pageItem);
       content.parentElement.scrollTop = scrollPositions.get(pageItem) ?? 0;
     });

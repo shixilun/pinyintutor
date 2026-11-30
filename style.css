@@ -614,6 +614,22 @@ body {
   cursor: pointer;
 }
 
+/* <hideable>'s show/hide link: a real button for keyboard access, but
+   drawn as plain underlined lesson text. */
+.hideable-toggle {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  padding: 0;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.hideable-body {
+  margin-top: 0.5em;
+}
+
 .eg-sentence {
   display: flex;
   align-items: center;

@@ -1006,6 +1006,51 @@ function hydrateEgSentence(el) {
   el.replaceWith(container);
 }
 
+// <hideable show="show hints" hide="hide hints"> around any lesson
+// content (blank lines inside the tag so marked still renders the
+// markdown inside it):
+//
+//   <hideable show="show hints" hide="hide hints">
+//
+//   <py>you ⟶ iu</py>
+//
+//   </hideable>
+//
+// The content starts hidden behind an underlined link; clicking it shows
+// the content and the link text switches to the hide text, and clicking
+// again hides it. The link stays above the content so it doesn't move
+// when toggled. show/hide default to "show"/"hide" if left out. A bare
+// visible attribute (<hideable visible ...>) starts it shown instead.
+function hydrateHideable(el) {
+  const showText = el.getAttribute('show') || 'show';
+  const hideText = el.getAttribute('hide') || 'hide';
+
+  const container = document.createElement('div');
+  container.className = 'hideable';
+
+  const toggle = document.createElement('button');
+  toggle.type = 'button';
+  toggle.className = 'hideable-toggle';
+
+  const body = document.createElement('div');
+  body.className = 'hideable-body';
+  body.append(...el.childNodes);
+
+  const setHidden = (hidden) => {
+    body.hidden = hidden;
+    toggle.textContent = hidden ? showText : hideText;
+    toggle.setAttribute('aria-expanded', String(!hidden));
+  };
+  // A mouse click leaves focus where it was (e.g. in an <ifspelltest>
+  // entry box) so the learner can peek at hints and keep typing.
+  toggle.addEventListener('mousedown', (e) => e.preventDefault());
+  toggle.addEventListener('click', () => setHidden(!body.hidden));
+  setHidden(!el.hasAttribute('visible'));
+
+  container.append(toggle, body);
+  el.replaceWith(container);
+}
+
 function hydratePage(root, namedSets) {
   root.querySelectorAll('py').forEach(hydratePy);
   root.querySelectorAll('zy').forEach(hydrateZy);
@@ -1026,6 +1071,7 @@ function hydratePage(root, namedSets) {
   root.querySelectorAll('ifspelltest').forEach(hydrateIfSpellTest);
   root.querySelectorAll('initialtest').forEach(hydrateInitialTest);
   root.querySelectorAll('dictation').forEach((el) => hydrateDictation(el, namedSets));
+  root.querySelectorAll('hideable').forEach(hydrateHideable);
 }
 
 // ---- Lessons panel: manifest + topic loading + panel UI ----

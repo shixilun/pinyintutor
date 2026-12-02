@@ -807,6 +807,24 @@ body {
   display: none;
 }
 
+/* Likewise, a body row of all-empty cells (| | |) isn't drawn as a row:
+   it marks a break between groups of rows, shown as a double rule above
+   the row after it. */
+.lessons-content table:not(.zy-group) tbody tr:not(:has(td:not(:empty))) {
+  display: none;
+}
+
+.lessons-content table:not(.zy-group) tbody tr:not(:has(td:not(:empty))) + tr > td {
+  border-top: 3px double #ccc;
+}
+
+/* A listen button under a label in the same table cell (<py>s + ā</py>
+   then <listen>) sits close to its label. A cell holding only buttons
+   keeps the full margin above, and the margin below stays either way. */
+.lessons-content table:not(.zy-group) td > .listen-grid:not(:first-child) {
+  margin-top: 6px;
+}
+
 /* <pydecomposition> / <zydecomposition>: everything centered; syllable
    and initial span two rows and sit at the top of them. The body cells'
    font comes from .py / .zy. */

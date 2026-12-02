@@ -108,6 +108,13 @@ body {
   align-items: center;
 }
 
+/* A <syllableentry> or <syllableplayer> written in a lesson sits centered
+   on its own line, like a <listen> grid, with its hint centered under it. */
+.syllable-entry-embed,
+.syllable-player-embed {
+  align-items: center;
+}
+
 .box .entry-hint {
   width: 240px;
   max-width: none;

@@ -473,6 +473,7 @@ function hydrateSyllableEntry(el) {
 // a draggable box, minus the drag handle/close chrome.
 function hydrateSyllablePlayer(el) {
   const player = createSyllablePlayer();
+  player.element.classList.add('syllable-player-embed');
   el.replaceWith(player.element);
 }
 

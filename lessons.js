@@ -1190,7 +1190,12 @@ function loadTopic(file) {
   if (!topicCache.has(file)) {
     const promise = fetch(`${LESSONS_DIR}/${file}`)
       .then((res) => res.text())
-      .then((raw) => {
+      .then((text) => {
+        // Trailing spaces are dropped before anything else sees the file:
+        // markdown would turn two at the end of a line into a hidden line
+        // break, an easy accident for a writer who puts two spaces after a
+        // sentence. A line break is written with a backslash instead.
+        const raw = text.replace(/[ \t]+$/gm, '');
         const { preamble, pages } = splitPages(raw);
         const namedSets = buildNamedSets(preamble);
         return {

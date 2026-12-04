@@ -527,14 +527,34 @@ const ALL_FINALS = [
 // fits, a final given in f with no initial that fits, or an excluded
 // syllable that no pair makes (likely a typo) is an error. Finals from
 // ALL_FINALS aren't checked that way: most fit none of a tag's initials.
+//
+// <initialtest> alone may split i into groups with | (i="x sh s | j zh z"),
+// each checked against f on its own: every final given in f must fit some
+// initial in every group. exclude is checked across all groups together.
+// It alone may also take shuffle (read by hydrateInitialTest); either one
+// in another tag is an error. Also returns the groups, which for the other
+// tags is always just [initials].
 function readInitialFinalAttrs(el, tag) {
-  const split = (name) => (el.getAttribute(name) || '').trim().split(/\s+/).filter(Boolean);
-  const initials = split('i');
-  const givenFinals = split('f');
+  const split = (value) => value.trim().split(/\s+/).filter(Boolean);
+  const groups = (el.getAttribute('i') || '').split('|').map((group) => [...new Set(split(group))]);
+  const initials = [...new Set(groups.flat())];
+  const givenFinals = split(el.getAttribute('f') || '');
   const finals = givenFinals.length > 0 ? givenFinals : ALL_FINALS;
-  const excluded = split('exclude');
+  const excluded = split(el.getAttribute('exclude') || '');
+  if (tag !== 'initialtest' && groups.length > 1) {
+    renderTagError(el, `${tag}: only initialtest can split i into groups with |`);
+    return null;
+  }
+  if (tag !== 'initialtest' && el.hasAttribute('shuffle')) {
+    renderTagError(el, `${tag}: only initialtest takes shuffle`);
+    return null;
+  }
   if (initials.length === 0) {
     renderTagError(el, `${tag} needs an i attribute`);
+    return null;
+  }
+  if (groups.some((group) => group.length === 0)) {
+    renderTagError(el, `${tag}: i has an empty group of initials`);
     return null;
   }
   const made = new Set();
@@ -548,17 +568,21 @@ function readInitialFinalAttrs(el, tag) {
   };
   const finalsFor = new Map(initials.map((i) => [i, finals.filter((f) => fits(i, f))]));
   const lonelyInitials = initials.filter((i) => finalsFor.get(i).length === 0);
-  const lonelyFinals = givenFinals.filter((f) => !initials.some((i) => finalsFor.get(i).includes(f)));
   const strayExcluded = excluded.filter((rawsyl) => !made.has(rawsyl));
   const problems = [];
   if (strayExcluded.length > 0) problems.push(`no pair makes excluded ${strayExcluded.join(', ')}`);
   if (lonelyInitials.length > 0) problems.push(`no final fits ${lonelyInitials.join(', ')}`);
-  if (lonelyFinals.length > 0) problems.push(`no initial fits ${lonelyFinals.join(', ')}`);
+  groups.forEach((group) => {
+    const lonelyFinals = givenFinals.filter((f) => !group.some((i) => finalsFor.get(i).includes(f)));
+    if (lonelyFinals.length === 0) return;
+    const where = groups.length > 1 ? ` in ${group.join(' ')}` : '';
+    problems.push(`no initial${where} fits ${lonelyFinals.join(', ')}`);
+  });
   if (problems.length > 0) {
     renderTagError(el, `${tag}: ${problems.join('; ')}`);
     return null;
   }
-  return { initials, finalsFor };
+  return { initials, finalsFor, groups };
 }
 
 // <initialfinal i="z c s" f="a e ai"></initialfinal> — a dropdown of
@@ -802,15 +826,26 @@ function hydrateIfSpellTest(el) {
 // f="yuan wan" and i="j zh z", every question reads -uan and only the
 // ear can tell them apart. Choosing i and f so the suffix doesn't give
 // the answer away is up to the lesson writer.
+//
+// i can be split into groups with | (i="x sh s | j zh z | q ch c"). Each
+// question picks a group at random, every group equally likely, then
+// draws from that group's own bag; the answer buttons are that group's
+// initials. A bare shuffle attribute puts the answer buttons in a new
+// random order each question instead of the order written in i.
 function hydrateInitialTest(el) {
   const attrs = readInitialFinalAttrs(el, 'initialtest');
   if (!attrs) return;
-  const { initials, finalsFor } = attrs;
+  const { finalsFor, groups } = attrs;
+  const shuffleChoices = el.hasAttribute('shuffle');
   const suffixLine = el.hasAttribute('suffix') ? document.createElement('div') : null;
   if (suffixLine) suffixLine.className = 'py initial-test-suffix';
-  const pool = initials.flatMap((initial) => finalsFor.get(initial)
-    .flatMap((final) => [1, 2, 3, 4].map((tone) => ({ initial, final, tone }))));
-  const state = { bag: [], current: null, answered: false, correct: 0, total: 0 };
+  const quizGroups = groups.map((initials) => ({
+    initials,
+    pool: initials.flatMap((initial) => finalsFor.get(initial)
+      .flatMap((final) => [1, 2, 3, 4].map((tone) => ({ initial, final, tone })))),
+    bag: [],
+  }));
+  const state = { current: null, answered: false, correct: 0, total: 0 };
 
   // Rebuilt each question, like <dictation>'s: a listen button's syllable
   // is fixed at creation.
@@ -819,24 +854,29 @@ function hydrateInitialTest(el) {
 
   // The answer buttons borrow the square listen button's look, though
   // they choose rather than play. Each sits above a fixed-height slot for
-  // its mark, so a mark appearing never shifts anything.
+  // its mark, so a mark appearing never shifts anything. Rebuilt each
+  // question, since the group and the order can change.
   const choices = document.createElement('div');
   choices.className = 'initial-test-choices';
   const marks = new Map();
-  initials.forEach((initial) => {
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.className = 'listen-btn listen-btn-square';
-    button.textContent = initial;
-    button.addEventListener('click', () => answer(initial));
-    const mark = document.createElement('span');
-    mark.className = 'initial-test-mark';
-    marks.set(initial, mark);
-    const choice = document.createElement('div');
-    choice.className = 'initial-test-choice';
-    choice.append(button, mark);
-    choices.append(choice);
-  });
+
+  function renderChoices(initials) {
+    marks.clear();
+    choices.replaceChildren(...initials.map((initial) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'listen-btn listen-btn-square';
+      button.textContent = initial;
+      button.addEventListener('click', () => answer(initial));
+      const mark = document.createElement('span');
+      mark.className = 'initial-test-mark';
+      marks.set(initial, mark);
+      const choice = document.createElement('div');
+      choice.className = 'initial-test-choice';
+      choice.append(button, mark);
+      return choice;
+    }));
+  }
 
   const nextButton = document.createElement('button');
   nextButton.type = 'button';
@@ -857,14 +897,15 @@ function hydrateInitialTest(el) {
   }
 
   function nextQuestion() {
-    if (state.bag.length === 0) state.bag = shuffle(pool);
-    const { initial, final, tone } = state.bag.pop();
+    const group = quizGroups[Math.floor(Math.random() * quizGroups.length)];
+    if (group.bag.length === 0) group.bag = shuffle(group.pool);
+    const { initial, final, tone } = group.bag.pop();
     state.current = { initial, syl: addtone(initialfinal(initial, final), tone) };
     state.answered = false;
     listenButton = createListenButton(state.current.syl, { showIcon: true });
     listenSlot.replaceChildren(listenButton.element);
     if (suffixLine) suffixLine.textContent = `-${state.current.syl.slice(initial.length)}`;
-    initials.forEach((i) => setMark(i, '', null));
+    renderChoices(shuffleChoices ? shuffle(group.initials) : group.initials);
   }
 
   function answer(initial) {

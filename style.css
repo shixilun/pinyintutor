@@ -404,6 +404,15 @@ body {
 
 /* <initialtest>: a wrapping row of square answer buttons, each above a
    fixed-height slot for its ✓ or ✗ so the quiz never resizes. */
+/* <initialtest suffix>'s -uǎn line, the size of the listen buttons' text.
+   A fixed line height so a taller tone stack (-ǚ) never shifts the
+   layout below it. */
+.initial-test-suffix {
+  font-size: 18px;
+  line-height: 1.5;
+  height: 1.5em;
+}
+
 .initial-test-choices {
   display: flex;
   flex-wrap: wrap;

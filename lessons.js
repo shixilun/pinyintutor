@@ -794,10 +794,20 @@ function hydrateIfSpellTest(el) {
 // under the chosen one. Only that first click counts; the square buttons
 // do nothing more until Try Next Syllable. Questions are drawn like
 // <ifspelltest>'s: no repeats until every pair has come up in every tone.
+//
+// A bare suffix attribute (<initialtest suffix ...>) adds a line above
+// the listen button showing the syllable as written minus its initial,
+// tone mark and all (juǎn → -uǎn). It's for finals that look alike but
+// don't sound alike, such as ju (j + yu) and zhu (zh + wu): with
+// f="yuan wan" and i="j zh z", every question reads -uan and only the
+// ear can tell them apart. Choosing i and f so the suffix doesn't give
+// the answer away is up to the lesson writer.
 function hydrateInitialTest(el) {
   const attrs = readInitialFinalAttrs(el, 'initialtest');
   if (!attrs) return;
   const { initials, finalsFor } = attrs;
+  const suffixLine = el.hasAttribute('suffix') ? document.createElement('div') : null;
+  if (suffixLine) suffixLine.className = 'py initial-test-suffix';
   const pool = initials.flatMap((initial) => finalsFor.get(initial)
     .flatMap((final) => [1, 2, 3, 4].map((tone) => ({ initial, final, tone }))));
   const state = { bag: [], current: null, answered: false, correct: 0, total: 0 };
@@ -853,6 +863,7 @@ function hydrateInitialTest(el) {
     state.answered = false;
     listenButton = createListenButton(state.current.syl, { showIcon: true });
     listenSlot.replaceChildren(listenButton.element);
+    if (suffixLine) suffixLine.textContent = `-${state.current.syl.slice(initial.length)}`;
     initials.forEach((i) => setMark(i, '', null));
   }
 
@@ -871,6 +882,7 @@ function hydrateInitialTest(el) {
 
   const element = document.createElement('div');
   element.className = 'initial-test';
+  if (suffixLine) element.append(suffixLine);
   element.append(listenSlot, choices, nextButton, score);
   el.replaceWith(element);
 

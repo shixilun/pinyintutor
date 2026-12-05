@@ -6,7 +6,16 @@
 // place of the syllable text. `square` makes the button 44px wide instead
 // of 112px — room for about 3 characters, meant for short labels like a
 // single initial.
-function createListenButton(syllable, { showIcon = false, label = null, square = false } = {}) {
+//
+// `ruby` puts a ruby line centered above the button: the syllable as
+// initial + final, the final spelled as it is with no initial and
+// carrying the tone mark (zhé → zh + é, shùn → sh + wèn), or just the
+// final when there's no initial (ā). With `eg` too, the final is a
+// clickable <egpy>. The element returned is then the button and its ruby
+// line together. The syllable must pass rubyParts() first.
+function createListenButton(syllable, {
+  showIcon = false, label = null, square = false, ruby = false, eg = false,
+} = {}) {
   const button = document.createElement('button');
   button.type = 'button';
   button.className = square ? 'listen-btn listen-btn-square' : 'listen-btn';
@@ -25,7 +34,49 @@ function createListenButton(syllable, { showIcon = false, label = null, square =
 
   setShowIcon(showIcon);
 
-  return { element: button, setShowIcon };
+  if (!ruby) return { element: button, setShowIcon };
+
+  const { initial, final } = rubyParts(syllable);
+  const line = document.createElement('div');
+  line.className = 'py listen-ruby-line';
+  if (initial) line.append(`${initial} + `);
+  if (eg) {
+    const egpy = document.createElement('egpy');
+    egpy.textContent = final;
+    line.append(egpy);
+    hydrateEgPy(egpy);
+  } else {
+    line.append(final);
+  }
+  const element = document.createElement('div');
+  element.className = 'listen-ruby';
+  element.append(line, button);
+  return { element, setShowIcon };
+}
+
+// Splits a toned syllable into the initial and the toned final shown on
+// a ruby line: zhé → zh + é, zhū → zh + wū, shùn → sh + wèn (the final
+// spelled as it is with no initial). Returns { initial, final }, or
+// { error } for a syllable a ruby line can't show. -i finals (zhī, zì)
+// aren't supported yet: the -i has nowhere to put a tone mark, and no
+// <egpy> could play it.
+function rubyParts(syllable) {
+  const [rawsyl, tone] = splittone(syllable);
+  if (tone === 0) return { error: `${syllable} needs a tone mark for a ruby line` };
+  if (parse(rawsyl) !== '') return { error: `${syllable} isn't a syllable` };
+  const [initial, final] = splitrawsyl(rawsyl);
+  if (final === '(-i)') return { error: `ruby lines can't show -i finals yet (${syllable})` };
+  return { initial, final: addtone(final, tone) };
+}
+
+// The first syllable a ruby line can't show, as a tag error message, or
+// null if every one is fine.
+function rubyError(syllables) {
+  for (const syllable of syllables) {
+    const { error } = rubyParts(syllable);
+    if (error) return error;
+  }
+  return null;
 }
 
 // A rectangular array of listen buttons. Wraps automatically based on
@@ -49,13 +100,13 @@ function createListenGrid(syllables, options = {}) {
 // createListenGrid, the grouping is guaranteed by structure (one row per
 // entry in `lettersList`), not by however a flat list happens to wrap at
 // the container's current width.
-function createToneRows(rawsylList) {
+function createToneRows(rawsylList, options = {}) {
   const element = document.createElement('div');
   element.className = 'tone-rows';
 
   const rows = rawsylList.map((rawsyl) => {
     const toned = [1, 2, 3, 4].map((tone) => addtone(rawsyl, tone));
-    const row = createListenGrid(toned);
+    const row = createListenGrid(toned, options);
     element.appendChild(row.element);
     return row;
   });
@@ -482,23 +533,49 @@ function hydrateSyllablePlayer(el) {
 // generic speaker icon on every button, absent (the default) shows the
 // syllable text. label="mystery" shows that text instead, on every
 // button; `icon` wins if both are given. `square` (boolean-presence)
-// makes every button 44×44 instead of 112×44, for short labels.
+// makes every button 44×44 instead of 112×44, for short labels. `ruby`
+// (boolean-presence) puts a ruby line over each button, zh + é, and
+// `ruby eg` makes its final clickable (see createListenButton).
 function hydrateListen(el) {
   const syllables = el.getAttribute('syl').trim().split(/\s+/);
   const showIcon = el.hasAttribute('icon');
   const label = el.getAttribute('label');
   const square = el.hasAttribute('square');
+  const rubyAttrs = readRubyAttrs(el, 'listen', syllables);
+  if (!rubyAttrs) return;
   console.log('<listen> syl:', syllables, 'icon:', showIcon, 'label:', label, 'square:', square);
-  const grid = createListenGrid(syllables, { showIcon, label, square });
+  const grid = createListenGrid(syllables, { showIcon, label, square, ...rubyAttrs });
   el.replaceWith(grid.element);
 }
 
 // <tonerows rawsyl="ma pa"></tonerows> — one row per syllable, 4 tones each.
+// Takes `ruby` and `ruby eg` like <listen>, for every button.
 function hydrateToneRows(el) {
   const rawsylList = el.getAttribute('rawsyl').trim().split(/\s+/);
+  const toned = rawsylList.flatMap((rawsyl) => [1, 2, 3, 4].map((tone) => addtone(rawsyl, tone)));
+  const rubyAttrs = readRubyAttrs(el, 'tonerows', toned);
+  if (!rubyAttrs) return;
   console.log('<tonerows> rawsyl:', rawsylList);
-  const rows = createToneRows(rawsylList);
+  const rows = createToneRows(rawsylList, rubyAttrs);
   el.replaceWith(rows.element);
+}
+
+// The ruby and eg boolean attributes of <listen> and <tonerows>. eg
+// without ruby, or a syllable a ruby line can't show, turns el into a
+// red error and returns null.
+function readRubyAttrs(el, tag, syllables) {
+  const ruby = el.hasAttribute('ruby');
+  const eg = el.hasAttribute('eg');
+  if (eg && !ruby) {
+    renderTagError(el, `${tag}: eg only works with ruby`);
+    return null;
+  }
+  const error = ruby ? rubyError(syllables) : null;
+  if (error) {
+    renderTagError(el, `${tag}: ${error}`);
+    return null;
+  }
+  return { ruby, eg };
 }
 
 // Every final that fits at least one initial, written as with no initial,

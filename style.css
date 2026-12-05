@@ -210,6 +210,19 @@ body {
   margin: 16px 0;
 }
 
+/* <listen ruby> / <tonerows ruby>: the ruby line (zh + é) centered over
+   its own button. */
+.listen-ruby {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.listen-ruby-line {
+  white-space: nowrap;
+}
+
 .tone-rows {
   display: flex;
   flex-direction: column;
@@ -832,6 +845,13 @@ body {
    keeps the full margin above, and the margin below stays either way. */
 .lessons-content table:not(.zy-group) td > .listen-grid:not(:first-child) {
   margin-top: 6px;
+}
+
+/* A ruby grid (<listen ruby>) brings its own line, so in a table cell it
+   starts right at the top, the way <py> text would, with no extra space
+   above the ruby line. */
+.lessons-content table:not(.zy-group) td > .listen-grid:has(.listen-ruby) {
+  margin-top: 0;
 }
 
 /* <pydecomposition> / <zydecomposition>: everything centered; syllable

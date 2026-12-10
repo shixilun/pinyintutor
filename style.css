@@ -647,19 +647,51 @@ body {
 }
 
 /* <hideable>'s show/hide link: a real button for keyboard access, but
-   drawn as plain underlined lesson text. */
+   drawn as quiet text behind a disclosure arrow (▸ hidden, ▾ shown),
+   smaller and faded so it doesn't compete with the lesson; on hover or
+   keyboard focus it comes up to full strength and gets an underline.
+   Opacity rather than a grey keeps it right in any color scheme. */
 .hideable-toggle {
   font: inherit;
+  font-size: 0.8em;
   color: inherit;
+  opacity: 0.6;
   background: none;
   border: none;
   padding: 0;
-  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
   cursor: pointer;
 }
 
+/* inline-block keeps the hover underline off the arrow. */
+.hideable-toggle::before {
+  content: '▸';
+  display: inline-block;
+  width: 1em;
+}
+
+.hideable-toggle[aria-expanded="true"]::before {
+  content: '▾';
+}
+
+.hideable-toggle:hover,
+.hideable-toggle:focus-visible {
+  opacity: 1;
+  text-decoration-line: underline;
+}
+
+/* No space of its own above: opening it puts its first line exactly where
+   the text after it was, and that text moves down by the contents plus
+   the usual paragraph gap. */
 .hideable-body {
-  margin-top: 0.5em;
+  margin-top: 0;
+}
+
+/* Whatever comes first (a list's default top margin, say) sits right
+   under the toggle too. */
+.hideable-body > :first-child {
+  margin-top: 0;
 }
 
 .eg-sentence {

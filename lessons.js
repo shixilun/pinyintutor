@@ -1223,7 +1223,14 @@ function hydrateEgSentence(el) {
 // again hides it. The link stays above the content so it doesn't move
 // when toggled. show/hide default to "show"/"hide" if left out. A bare
 // visible attribute (<hideable visible ...>) starts it shown instead.
-function hydrateHideable(el) {
+//
+// Like <initialfinal>, it remembers: leaving the section and coming back
+// finds it shown or hidden as the learner last left it. kept holds the
+// section's hideables' hidden states in page order; n is this tag's place
+// among them. A bare fresh attribute opts out: that one starts over from
+// visible (or not) every time the section is shown.
+function hydrateHideable(el, kept, n) {
+  const fresh = el.hasAttribute('fresh');
   const showText = el.getAttribute('show') || 'show';
   const hideText = el.getAttribute('hide') || 'hide';
 
@@ -1242,12 +1249,14 @@ function hydrateHideable(el) {
     body.hidden = hidden;
     toggle.textContent = hidden ? showText : hideText;
     toggle.setAttribute('aria-expanded', String(!hidden));
+    if (!fresh) kept[n] = hidden;
   };
   // A mouse click leaves focus where it was (e.g. in an <ifspelltest>
   // entry box) so the learner can peek at hints and keep typing.
   toggle.addEventListener('mousedown', (e) => e.preventDefault());
   toggle.addEventListener('click', () => setHidden(!body.hidden));
-  setHidden(!el.hasAttribute('visible'));
+  const remembered = fresh ? undefined : kept[n];
+  setHidden(remembered ?? !el.hasAttribute('visible'));
 
   container.append(toggle, body);
   el.replaceWith(container);
@@ -1306,8 +1315,10 @@ function labelEnd(li) {
   return null;
 }
 
-// kept is the section's store of widgets that outlive leaving it (see
-// hydrateInitialFinal), the same array every time the section is shown.
+// kept is the section's store of what outlives leaving it, the same object
+// every time the section is shown: kept.initialfinal its built widgets
+// (see hydrateInitialFinal), kept.hideable its shown/hidden states (see
+// hydrateHideable).
 function hydratePage(root, namedSets, kept) {
   root.querySelectorAll('py').forEach(hydratePy);
   root.querySelectorAll('zy').forEach(hydrateZy);
@@ -1324,11 +1335,11 @@ function hydratePage(root, namedSets, kept) {
   root.querySelectorAll('syllableplayer').forEach(hydrateSyllablePlayer);
   root.querySelectorAll('listen').forEach(hydrateListen);
   root.querySelectorAll('tonerows').forEach(hydrateToneRows);
-  root.querySelectorAll('initialfinal').forEach((el, n) => hydrateInitialFinal(el, kept, n));
+  root.querySelectorAll('initialfinal').forEach((el, n) => hydrateInitialFinal(el, kept.initialfinal, n));
   root.querySelectorAll('ifspelltest').forEach(hydrateIfSpellTest);
   root.querySelectorAll('initialtest').forEach(hydrateInitialTest);
   root.querySelectorAll('dictation').forEach((el) => hydrateDictation(el, namedSets));
-  root.querySelectorAll('hideable').forEach(hydrateHideable);
+  root.querySelectorAll('hideable').forEach((el, n) => hydrateHideable(el, kept.hideable, n));
   root.querySelectorAll('labeledlist').forEach(hydrateLabeledList);
 }
 
@@ -1426,10 +1437,10 @@ function buildNamedSets(preamble) {
 // place, set off by blank lines as a block of its own. Done per section,
 // after splitPages, so a "## " in an included file is only a heading and
 // its <cartesian>s never reach the preamble.
-// hideable="visible" (its only value) adds visible to every <hideable> in
-// the included file, which by convention leaves visible off itself. One
-// level only: an <include> in an included file is an error, as is a file
-// that can't be loaded.
+// hideable="visible", "fresh" or both (either order) adds those attributes
+// to every <hideable> in the included file, which by convention leaves
+// them off itself. One level only: an <include> in an included file is an
+// error, as is a file that can't be loaded.
 const INCLUDE_TAG = /<include\b[^>]*>\s*<\/include>/gi;
 const includeCache = new Map();
 
@@ -1462,8 +1473,10 @@ async function resolveIncludes(rawBody, file) {
     const src = el.getAttribute('src');
     if (!src) return tagErrorHtml(tagText, 'include needs a src attribute');
     const hideable = el.getAttribute('hideable');
-    if (hideable !== null && hideable !== 'visible') {
-      return tagErrorHtml(tagText, 'hideable can only be "visible"');
+    const passed = (hideable || '').split(/\s+/).filter(Boolean);
+    if (hideable !== null
+      && (passed.length === 0 || !passed.every((attr) => attr === 'visible' || attr === 'fresh'))) {
+      return tagErrorHtml(tagText, 'hideable can only be "visible", "fresh" or both');
     }
     let text;
     try {
@@ -1473,7 +1486,10 @@ async function resolveIncludes(rawBody, file) {
     }
     text = text.replace(/[ \t]+$/gm, '');
     text = text.replace(INCLUDE_TAG, (inner) => tagErrorHtml(inner, 'an included file can\'t include another'));
-    if (hideable) text = text.replace(/<hideable\b/gi, '<hideable visible');
+    if (passed.length > 0) {
+      const attrs = [...new Set(passed)].join(' ');
+      text = text.replace(/<hideable\b/gi, `<hideable ${attrs}`);
+    }
     // Blank lines around it make the include its own block: without them,
     // an <include> right under another tag joins that tag's paragraph, and
     // the paragraph's </p> would close a <hideable> it opens early.
@@ -1538,7 +1554,7 @@ function saveScrollPosition(content) {
 
 function renderPageList(pageList, content, topic) {
   topic.pages.forEach((page) => {
-    const kept = [];
+    const kept = { initialfinal: [], hideable: [] };
     const pageItem = document.createElement('div');
     pageItem.className = 'lessons-page';
     pageItem.textContent = page.title;

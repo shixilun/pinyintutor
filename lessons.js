@@ -163,7 +163,10 @@ function shuffle(list) {
 // takes the mark (as a cue), and the learner can only type tone digits.
 // The focus is why it starts blank: only a click (Try Next Syllable) can
 // take it, and a learner's own click into the box would move the cursor.
-function createDictationQuiz(syllables, { toneonly = false } = {}) {
+// With noauralcues, ▶ stays greyed out until the answer is checked (a
+// valid one, the same click that reveals the syllable), so the learner
+// commits by ear first and can compare afterwards.
+function createDictationQuiz(syllables, { toneonly = false, noauralcues = false } = {}) {
   const state = { pool: [...syllables], bag: [], current: null, scored: false, correct: 0, total: 0 };
 
   const element = document.createElement('div');
@@ -199,6 +202,7 @@ function createDictationQuiz(syllables, { toneonly = false } = {}) {
     listenButton = createListenButton(state.current, { showIcon: true });
     listenSlot.replaceChildren(listenButton.element);
     answerPlayer.setDisabled(false);
+    if (noauralcues) answerPlayer.setPlayDisabled(true);
     checkButton.disabled = false;
     if (toneonly) {
       answerPlayer.focus();
@@ -221,6 +225,7 @@ function createDictationQuiz(syllables, { toneonly = false } = {}) {
     const value = answerPlayer.getValue();
     if (value === null) return; // invalid spelling: entry already showed its own hint, not an attempt
     listenButton.setShowIcon(false); // reveal the syllable now that they've committed to an answer
+    answerPlayer.setPlayDisabled(false);
     // Only the first valid answer per question is scored, as in <ifspelltest>.
     if (state.scored) return;
     state.scored = true;
@@ -1076,7 +1081,9 @@ function resolveSetAttr(attrValue, namedSets) {
 // expanded to all 4 tones. Either attribute alone is fine; at least one is
 // required. Either attribute's value may instead be one or more @name
 // references (never mixed with literals) into namedSets. Boolean toneonly
-// makes it a quiz on tones only (see createDictationQuiz).
+// makes it a quiz on tones only, and boolean noauralcues holds back ▶
+// until the answer is checked (see createDictationQuiz). The question's
+// own sound button isn't a cue: it's the question.
 function hydrateDictation(el, namedSets) {
   const sylAttr = el.getAttribute('syl');
   const rawsylAttr = el.getAttribute('rawsyl');
@@ -1097,7 +1104,10 @@ function hydrateDictation(el, namedSets) {
     return;
   }
 
-  const quiz = createDictationQuiz(syllables, { toneonly: el.hasAttribute('toneonly') });
+  const quiz = createDictationQuiz(syllables, {
+    toneonly: el.hasAttribute('toneonly'),
+    noauralcues: el.hasAttribute('noauralcues'),
+  });
   el.replaceWith(quiz.element);
 }
 

@@ -146,6 +146,10 @@ function createSyllablePlayer({ onPlay, toneonly = false } = {}) {
       entry.setDisabled(disabled);
       playButton.disabled = disabled;
     },
+    // Just ▶, for a quiz that holds it back until an answer is checked.
+    setPlayDisabled(disabled) {
+      playButton.disabled = disabled;
+    },
   };
 }
 

@@ -157,11 +157,12 @@ function shuffle(list) {
 // syllable-player so the learner can hear their own guess before checking.
 // Draws without repeats until the pool is exhausted, then reshuffles.
 // Starts blank, the speaker, answer box and Check Answer greyed out:
-// Try Next Syllable starts every question, the first one included.
+// its button, labeled Try First Syllable until clicked and Try Next
+// Syllable after, starts every question, the first one included.
 // With toneonly, each question primes the answer box with the syllable
 // minus its tone mark, focused, the cursor just after the letter that
 // takes the mark (as a cue), and the learner can only type tone digits.
-// The focus is why it starts blank: only a click (Try Next Syllable) can
+// The focus is why it starts blank: only a click (Try First/Next Syllable) can
 // take it, and a learner's own click into the box would move the cursor.
 // With noauralcues, ▶ stays greyed out until the answer is checked (a
 // valid one, the same click that reveals the syllable), so the learner
@@ -185,7 +186,8 @@ function createDictationQuiz(syllables, { toneonly = false, noauralcues = false 
 
   const nextButton = document.createElement('button');
   nextButton.type = 'button';
-  nextButton.textContent = 'Try Next Syllable';
+  // "First" until the first question is loaded, "Next" from then on.
+  nextButton.textContent = 'Try First Syllable';
 
   const score = document.createElement('div');
   score.className = 'quiz-score';
@@ -196,6 +198,7 @@ function createDictationQuiz(syllables, { toneonly = false, noauralcues = false 
   }
 
   function nextQuestion() {
+    nextButton.textContent = 'Try Next Syllable';
     if (state.bag.length === 0) state.bag = shuffle(state.pool);
     state.current = state.bag.pop();
     state.scored = false;
@@ -840,7 +843,7 @@ function hydrateInitialFinal(el, kept, n) {
 
 // <ifspelltest i="d t" f="you wei"></ifspelltest> — a spelling quiz on
 // putting an initial and a final together, with the same attributes as
-// <initialfinal>. It starts blank; each question, from Try Next Syllable,
+// <initialfinal>. It starts blank; each question, from Try First/Next Syllable,
 // shows an initial and a final with a tone mark (d + yóu →), and the
 // learner types the syllable they spell (diú) into a syllable player.
 // Clicking play checks it: only the right answer plays;
@@ -876,7 +879,8 @@ function hydrateIfSpellTest(el) {
 
   const nextButton = document.createElement('button');
   nextButton.type = 'button';
-  nextButton.textContent = 'Try Next Syllable';
+  // "First" until the first question is loaded, "Next" from then on.
+  nextButton.textContent = 'Try First Syllable';
 
   const score = document.createElement('div');
   score.className = 'quiz-score';
@@ -887,6 +891,7 @@ function hydrateIfSpellTest(el) {
   }
 
   function nextQuestion() {
+    nextButton.textContent = 'Try Next Syllable';
     if (state.bag.length === 0) state.bag = shuffle(pool);
     const { initial, final, tone } = state.bag.pop();
     state.current = addtone(initialfinal(initial, final), tone);
@@ -898,7 +903,7 @@ function hydrateIfSpellTest(el) {
   }
 
   function check() {
-    if (!state.current) return; // no question until Try Next Syllable is first clicked
+    if (!state.current) return; // no question until Try First Syllable is clicked
     // The right spelling with no tone mark yet isn't scored either way;
     // getValue() still shows the entry's own "tone mark is missing" hint.
     const [rawsyl, tone] = splittone(player.getText());

@@ -145,8 +145,10 @@ function shuffle(list) {
 // label can't leak the answer), never shown; the answer field is a real
 // syllable-player so the learner can hear their own guess before checking.
 // Draws without repeats until the pool is exhausted, then reshuffles.
+// Starts blank, the speaker, answer box and Check Answer greyed out:
+// Try Next Syllable starts every question, the first one included.
 function createDictationQuiz(syllables) {
-  const state = { pool: [...syllables], bag: [], current: null, correct: 0, total: 0 };
+  const state = { pool: [...syllables], bag: [], current: null, scored: false, correct: 0, total: 0 };
 
   const element = document.createElement('div');
   element.className = 'dictation-quiz';
@@ -177,16 +179,31 @@ function createDictationQuiz(syllables) {
   function nextQuestion() {
     if (state.bag.length === 0) state.bag = shuffle(state.pool);
     state.current = state.bag.pop();
+    state.scored = false;
     listenButton = createListenButton(state.current, { showIcon: true });
     listenSlot.replaceChildren(listenButton.element);
+    answerPlayer.setDisabled(false);
+    checkButton.disabled = false;
     answerPlayer.prime('', 0);
   }
 
+  // Before the first question: a greyed-out speaker in the listen slot,
+  // so nothing moves when the real one arrives.
+  const placeholder = createListenButton('', { showIcon: true });
+  placeholder.element.disabled = true;
+  listenSlot.append(placeholder.element);
+  answerPlayer.setDisabled(true);
+  checkButton.disabled = true;
+
   checkButton.addEventListener('click', () => {
+    if (!state.current) return;
     const value = answerPlayer.getValue();
     if (value === null) return; // invalid spelling: entry already showed its own hint, not an attempt
-    state.total++;
     listenButton.setShowIcon(false); // reveal the syllable now that they've committed to an answer
+    // Only the first valid answer per question is scored, as in <ifspelltest>.
+    if (state.scored) return;
+    state.scored = true;
+    state.total++;
     if (value === state.current) state.correct++;
     updateScore();
   });
@@ -197,7 +214,6 @@ function createDictationQuiz(syllables) {
   keepEntryFocus(element, answerPlayer);
 
   updateScore();
-  nextQuestion();
 
   return { element };
 }
@@ -851,6 +867,7 @@ function hydrateIfSpellTest(el) {
     state.scored = false;
     initialCell.textContent = initial;
     finalCell.textContent = addtone(final, tone);
+    player.setDisabled(false);
     player.prime('', 0);
   }
 
@@ -874,6 +891,9 @@ function hydrateIfSpellTest(el) {
       updateScore();
     }
   }
+
+  // Before the first question the answer box and ▶ are greyed out.
+  player.setDisabled(true);
 
   nextButton.addEventListener('click', nextQuestion);
 

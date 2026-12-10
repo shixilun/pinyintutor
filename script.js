@@ -84,7 +84,12 @@ function createSyllableEntry() {
     return input.value.trim();
   }
 
-  return { input, hint, getValue, prime, focus, showHint, getText };
+  // A quiz that hasn't started yet shows the box greyed out.
+  function setDisabled(disabled) {
+    input.disabled = disabled;
+  }
+
+  return { input, hint, getValue, prime, focus, showHint, getText, setDisabled };
 }
 
 // A syllable entry plus a play button: clicking it retrieves the entry's
@@ -124,6 +129,10 @@ function createSyllablePlayer({ onPlay } = {}) {
     getValue: entry.getValue,
     showHint: entry.showHint,
     getText: entry.getText,
+    setDisabled(disabled) {
+      entry.setDisabled(disabled);
+      playButton.disabled = disabled;
+    },
   };
 }
 

@@ -291,7 +291,10 @@ body {
   background: #e4e4e4;
 }
 
-.initial-final-create:disabled {
+.initial-final-create:disabled,
+.listen-btn:disabled,
+.player-play:disabled,
+.entry-input:disabled {
   cursor: default;
   opacity: 0.5;
 }

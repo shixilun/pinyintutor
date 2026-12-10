@@ -1366,6 +1366,69 @@ function buildNamedSets(preamble) {
   return namedSets;
 }
 
+// <include src="help/dictation.md" hideable="visible"></include> — pasted
+// in as the text of src (relative to the including file) before marked
+// renders the section, so markdown and tags in it work as if written in
+// place, set off by blank lines as a block of its own. Done per section,
+// after splitPages, so a "## " in an included file is only a heading and
+// its <cartesian>s never reach the preamble.
+// hideable="visible" (its only value) adds visible to every <hideable> in
+// the included file, which by convention leaves visible off itself. One
+// level only: an <include> in an included file is an error, as is a file
+// that can't be loaded.
+const INCLUDE_TAG = /<include\b[^>]*>\s*<\/include>/gi;
+const includeCache = new Map();
+
+function fetchInclude(url) {
+  if (!includeCache.has(url)) {
+    includeCache.set(url, fetch(url).then((res) => {
+      if (!res.ok) throw new Error(`can't load ${url}`);
+      return res.text();
+    }));
+  }
+  return includeCache.get(url);
+}
+
+// Same look as renderTagError, but as markdown-safe text, since includes
+// are resolved before there's any element to replace.
+function tagErrorHtml(tagText, message) {
+  const span = document.createElement('span');
+  span.className = 'tag-error';
+  span.textContent = `${tagText} [${message}]`;
+  return span.outerHTML;
+}
+
+async function resolveIncludes(rawBody, file) {
+  const tags = rawBody.match(INCLUDE_TAG) || [];
+  const base = new URL(`${LESSONS_DIR}/${file}`, location.href);
+  const replacements = await Promise.all(tags.map(async (tagText) => {
+    const holder = document.createElement('div');
+    holder.innerHTML = tagText;
+    const el = holder.firstElementChild;
+    const src = el.getAttribute('src');
+    if (!src) return tagErrorHtml(tagText, 'include needs a src attribute');
+    const hideable = el.getAttribute('hideable');
+    if (hideable !== null && hideable !== 'visible') {
+      return tagErrorHtml(tagText, 'hideable can only be "visible"');
+    }
+    let text;
+    try {
+      text = await fetchInclude(new URL(src, base).href);
+    } catch {
+      return tagErrorHtml(tagText, `can't load ${src}`);
+    }
+    text = text.replace(/[ \t]+$/gm, '');
+    text = text.replace(INCLUDE_TAG, (inner) => tagErrorHtml(inner, 'an included file can\'t include another'));
+    if (hideable) text = text.replace(/<hideable\b/gi, '<hideable visible');
+    // Blank lines around it make the include its own block: without them,
+    // an <include> right under another tag joins that tag's paragraph, and
+    // the paragraph's </p> would close a <hideable> it opens early.
+    return `\n\n${text}\n\n`;
+  }));
+  let i = 0;
+  return rawBody.replace(INCLUDE_TAG, () => replacements[i++]);
+}
+
 // Fetched, split, and rendered through marked.js exactly once per file;
 // the cache holds the promise itself (not just its resolved value) so two
 // clicks before the first fetch finishes don't trigger a second one. A
@@ -1377,7 +1440,7 @@ function loadTopic(file) {
   if (!topicCache.has(file)) {
     const promise = fetch(`${LESSONS_DIR}/${file}`)
       .then((res) => res.text())
-      .then((text) => {
+      .then(async (text) => {
         // Trailing spaces are dropped before anything else sees the file:
         // markdown would turn two at the end of a line into a hidden line
         // break, an easy accident for a writer who puts two spaces after a
@@ -1387,10 +1450,10 @@ function loadTopic(file) {
         const namedSets = buildNamedSets(preamble);
         return {
           namedSets,
-          pages: pages.map((page) => ({
+          pages: await Promise.all(pages.map(async (page) => ({
             title: page.title,
-            html: marked.parse(page.rawBody),
-          })),
+            html: marked.parse(await resolveIncludes(page.rawBody, file)),
+          }))),
         };
       });
     topicCache.set(file, promise);

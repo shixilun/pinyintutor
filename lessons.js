@@ -259,8 +259,8 @@ function createDictationQuiz(syllables, { toneonly = false, noauralcues = false 
 // to close it.
 //
 // <py>mā</py> — purely typographic, not interactive: renders its text in
-// the dedicated pinyin font (once one is vendored in; a placeholder style
-// stands in for it for now). Markdown inside it is kept, so
+// the pinyin font (Adventor Pinyin, in fonts/; see .py in style.css), not
+// the lesson font. Markdown inside it is kept, so
 // <py>b + wo → ~~bwo~~ → bo</py> strikes out just the bwo.
 function hydratePy(el) {
   const span = document.createElement('span');
@@ -1218,7 +1218,7 @@ function hydrateEgSentence(el) {
 //
 //   </hideable>
 //
-// The content starts hidden behind an underlined link; clicking it shows
+// The content starts hidden behind a "▸ show" link; clicking it shows
 // the content and the link text switches to the hide text, and clicking
 // again hides it. The link stays above the content so it doesn't move
 // when toggled. show/hide default to "show"/"hide" if left out. A bare
@@ -1253,6 +1253,59 @@ function hydrateHideable(el) {
   el.replaceWith(container);
 }
 
+// <labeledlist> around a markdown list (blank lines inside the tag, as
+// with <hideable>) whose items each start with a label ending in a colon:
+//
+//   <labeledlist>
+//
+//   - 1st tone: <eg src="dialogue-you">You</eg> go!
+//   - 2nd tone: Who, <eg src="dialogue-me">me</eg>?
+//
+//   </labeledlist>
+//
+// The labels stand where the bullets (or numbers) would be, and the text
+// after them lines up in one column. Each label runs up to the first
+// colon, which stays with it. An item without one is an error.
+function hydrateLabeledList(el) {
+  const list = [...el.children].find((child) => child.matches('ul, ol'));
+  if (!list) {
+    renderTagError(el, 'labeledlist needs a list inside it, with blank lines around the list');
+    return;
+  }
+  const items = [...list.children];
+  if (!items.every(labelEnd)) {
+    renderTagError(el, 'every item in a labeledlist needs a label ending in a colon');
+    return;
+  }
+  items.forEach((li) => {
+    const { node, offset } = labelEnd(li);
+    const rest = node.splitText(offset);
+    rest.textContent = rest.textContent.replace(/^\s+/, '');
+    const label = document.createElement('span');
+    label.className = 'labeled-list-label';
+    const text = document.createElement('span');
+    text.className = 'labeled-list-text';
+    const nodes = [...li.childNodes];
+    const split = nodes.indexOf(rest);
+    label.append(...nodes.slice(0, split));
+    text.append(...nodes.slice(split));
+    li.append(label, text);
+  });
+  list.classList.add('labeled-list');
+  el.replaceWith(list);
+}
+
+// Where an item's label ends: just past the first colon in its text
+// (looking only at the item's own text, not inside tags), or null.
+function labelEnd(li) {
+  for (const node of li.childNodes) {
+    if (node.nodeType !== Node.TEXT_NODE) continue;
+    const i = node.textContent.indexOf(':');
+    if (i !== -1) return { node, offset: i + 1 };
+  }
+  return null;
+}
+
 // kept is the section's store of widgets that outlive leaving it (see
 // hydrateInitialFinal), the same array every time the section is shown.
 function hydratePage(root, namedSets, kept) {
@@ -1276,6 +1329,7 @@ function hydratePage(root, namedSets, kept) {
   root.querySelectorAll('initialtest').forEach(hydrateInitialTest);
   root.querySelectorAll('dictation').forEach((el) => hydrateDictation(el, namedSets));
   root.querySelectorAll('hideable').forEach(hydrateHideable);
+  root.querySelectorAll('labeledlist').forEach(hydrateLabeledList);
 }
 
 // ---- Lessons panel: manifest + topic loading + panel UI ----

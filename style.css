@@ -694,6 +694,21 @@ body {
   margin-top: 0;
 }
 
+/* <labeledlist>: no bullets or numbers; the list is a two-column grid
+   (items dissolve into it) so every label shares one column and the text
+   after the labels starts at the same place. The list keeps its usual
+   indent and spacing. */
+.labeled-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  column-gap: 0.5em;
+}
+
+.labeled-list > li {
+  display: contents;
+}
+
 .eg-sentence {
   display: flex;
   align-items: center;

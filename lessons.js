@@ -131,6 +131,17 @@ function keepEntryFocus(element, player) {
   });
 }
 
+// lüè → ['lüe', 3]: the syllable without its tone mark, and the cursor
+// position just after the letter that takes the mark, found as the first
+// letter the mark changes (so ü needs no special case).
+function tonelessWithCursor(syl) {
+  const [rawsyl, tone] = splittone(syl);
+  const toned = addtone(rawsyl, tone);
+  let i = 0;
+  while (i < rawsyl.length && toned[i] === rawsyl[i]) i++;
+  return [rawsyl, i + 1];
+}
+
 function shuffle(list) {
   const copy = [...list];
   for (let i = copy.length - 1; i > 0; i--) {
@@ -147,7 +158,12 @@ function shuffle(list) {
 // Draws without repeats until the pool is exhausted, then reshuffles.
 // Starts blank, the speaker, answer box and Check Answer greyed out:
 // Try Next Syllable starts every question, the first one included.
-function createDictationQuiz(syllables) {
+// With toneonly, each question primes the answer box with the syllable
+// minus its tone mark, focused, the cursor just after the letter that
+// takes the mark (as a cue), and the learner can only type tone digits.
+// The focus is why it starts blank: only a click (Try Next Syllable) can
+// take it, and a learner's own click into the box would move the cursor.
+function createDictationQuiz(syllables, { toneonly = false } = {}) {
   const state = { pool: [...syllables], bag: [], current: null, scored: false, correct: 0, total: 0 };
 
   const element = document.createElement('div');
@@ -158,7 +174,7 @@ function createDictationQuiz(syllables) {
   const listenSlot = document.createElement('span');
   let listenButton = null;
 
-  const answerPlayer = createSyllablePlayer();
+  const answerPlayer = createSyllablePlayer({ toneonly });
 
   const checkButton = document.createElement('button');
   checkButton.type = 'button';
@@ -184,7 +200,12 @@ function createDictationQuiz(syllables) {
     listenSlot.replaceChildren(listenButton.element);
     answerPlayer.setDisabled(false);
     checkButton.disabled = false;
-    answerPlayer.prime('', 0);
+    if (toneonly) {
+      answerPlayer.focus();
+      answerPlayer.prime(...tonelessWithCursor(state.current));
+    } else {
+      answerPlayer.prime('', 0);
+    }
   }
 
   // Before the first question: a greyed-out speaker in the listen slot,
@@ -1054,7 +1075,8 @@ function resolveSetAttr(attrValue, namedSets) {
 // over the combined pool: syl's syllables used as given, each of rawsyl's
 // expanded to all 4 tones. Either attribute alone is fine; at least one is
 // required. Either attribute's value may instead be one or more @name
-// references (never mixed with literals) into namedSets.
+// references (never mixed with literals) into namedSets. Boolean toneonly
+// makes it a quiz on tones only (see createDictationQuiz).
 function hydrateDictation(el, namedSets) {
   const sylAttr = el.getAttribute('syl');
   const rawsylAttr = el.getAttribute('rawsyl');
@@ -1075,7 +1097,7 @@ function hydrateDictation(el, namedSets) {
     return;
   }
 
-  const quiz = createDictationQuiz(syllables);
+  const quiz = createDictationQuiz(syllables, { toneonly: el.hasAttribute('toneonly') });
   el.replaceWith(quiz.element);
 }
 

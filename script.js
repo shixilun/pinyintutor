@@ -21,7 +21,15 @@ function wrapHint(text) {
 // A bare syllable input: live character filtering, tone-digit application,
 // u:/ü autocorrect, and validation — all internal. Callers never read
 // .value or touch the hint element directly; they call getValue()/prime().
-function createSyllableEntry() {
+//
+// toneonly is for a quiz on tones: the quiz primes the box with a toneless
+// syllable, the cursor just after the vowel that takes the mark, and the
+// learner can only type 0-4. The letters can't be changed (no typing,
+// deleting, pasting, cutting or undoing), but the cursor can still be
+// moved; a digit marks the letter before the cursor as always, so a tone
+// on the wrong vowel gets the usual hint, and one after a consonant does
+// nothing.
+function createSyllableEntry({ toneonly = false } = {}) {
   const input = document.createElement('input');
   input.type = 'text';
   input.className = 'entry-input';
@@ -47,6 +55,10 @@ function createSyllableEntry() {
       e.preventDefault();
     }
   });
+
+  // Every edit the learner makes, by any means, arrives as a beforeinput
+  // event; tone digits never do, since applyTone() sets the value itself.
+  if (toneonly) input.addEventListener('beforeinput', (e) => e.preventDefault());
 
   input.addEventListener('input', () => {
     autoCorrect(input);
@@ -96,8 +108,9 @@ function createSyllableEntry() {
 // value and plays it if valid; if invalid, the entry has already shown its
 // own hint and there's nothing further to do. A caller that needs to judge
 // the value first (a quiz) passes onPlay to replace that click handling.
-function createSyllablePlayer({ onPlay } = {}) {
-  const entry = createSyllableEntry();
+// toneonly is passed on to the entry (see createSyllableEntry).
+function createSyllablePlayer({ onPlay, toneonly = false } = {}) {
+  const entry = createSyllableEntry({ toneonly });
 
   const playButton = document.createElement('button');
   playButton.type = 'button';

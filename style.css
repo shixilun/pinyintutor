@@ -827,6 +827,13 @@ body {
   white-space: pre-line;
 }
 
+/* An <egsentence> is its own block elsewhere, so in a quote its written
+   line break would add a second, empty line under it; inline, the line
+   breaks alone separate the sentences, spaced like any quoted lines. */
+.lessons-content blockquote .eg-sentence {
+  display: inline-flex;
+}
+
 /* Markdown ~~strikethrough~~: thicker than the font's own hairline so a
    struck-out spelling reads clearly as wrong. */
 .lessons-content del {

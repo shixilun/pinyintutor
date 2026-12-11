@@ -1463,7 +1463,30 @@ function tagErrorHtml(tagText, message) {
   return span.outerHTML;
 }
 
+// <instructions src="initialfinal"></instructions> — shorthand, expanded
+// as text just before includes are resolved, for
+//
+//   <hideable show="show instructions" hide="hide instructions"><include src="help/initialfinal.md"></include></hideable>
+//
+// (help/ relative to the lesson, as with <include>). src is required and
+// is its only attribute.
+const INSTRUCTIONS_TAG = /<instructions\b[^>]*>\s*<\/instructions>/gi;
+
+function expandInstructions(rawBody) {
+  return rawBody.replace(INSTRUCTIONS_TAG, (tagText) => {
+    const holder = document.createElement('div');
+    holder.innerHTML = tagText;
+    const el = holder.firstElementChild;
+    const src = el.getAttribute('src');
+    if (!src) return tagErrorHtml(tagText, 'instructions needs a src attribute');
+    if (el.attributes.length > 1) return tagErrorHtml(tagText, 'instructions takes only src');
+    return '<hideable show="show instructions" hide="hide instructions">'
+      + `<include src="help/${src}.md"></include></hideable>`;
+  });
+}
+
 async function resolveIncludes(rawBody, file) {
+  rawBody = expandInstructions(rawBody);
   const tags = rawBody.match(INCLUDE_TAG) || [];
   const base = new URL(`${LESSONS_DIR}/${file}`, location.href);
   const replacements = await Promise.all(tags.map(async (tagText) => {
@@ -1486,6 +1509,7 @@ async function resolveIncludes(rawBody, file) {
     }
     text = text.replace(/[ \t]+$/gm, '');
     text = text.replace(INCLUDE_TAG, (inner) => tagErrorHtml(inner, 'an included file can\'t include another'));
+    text = text.replace(INSTRUCTIONS_TAG, (inner) => tagErrorHtml(inner, 'an included file can\'t include instructions'));
     if (passed.length > 0) {
       const attrs = [...new Set(passed)].join(' ');
       text = text.replace(/<hideable\b/gi, `<hideable ${attrs}`);

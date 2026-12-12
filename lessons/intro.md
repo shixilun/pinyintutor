@@ -61,7 +61,7 @@ syllable.  Learning the tone of a syllable is just as important as
 learning which syllable of an English word to put the stress on.
 People will not be able to figure out what you're saying from context
 if you don't get the tones right, just as you would have trouble
-understanding someone speaking English with the accent on the wrong
+understanding someone speaking English with the stress on the wrong
 syllables.
 
 ## The Structure of Pinyin
@@ -85,7 +85,7 @@ Unfortunately, the vowels aren't as obedient: each vowel has at least
 two different pronunciations.  However, you can always determine the
 correct pronunciation by what letters surround the vowel; for
 instance, the <py>e</py> in <egpy>en</egpy> is pronounced differently
-than the <py>e</py> in <egpy>ye</egpy>, but the combinations
+from the <py>e</py> in <egpy>ye</egpy>, but the combinations
 <egpy>en</egpy> and <egpy>ye</egpy> never vary in pronunciation
 themselves.
 
@@ -101,6 +101,22 @@ the syllable <py>o</py> would be marked as follows:  <py>ō</py>
 <py>ó</py> <py>ǒ</py> <py>ò</py>.  Using marks makes it look like the
 tones are secondary or not as important as the letters.  However,
 remember that getting the tone right is just as important as getting
-the accent right in English.  Of course, we don't mark the accent in
+the syllabic stress right in English.  Of course, we don't mark the stress in
 English, so foreigners have to struggle with this quite a bit.  Be
 glad that the Chinese mark the tones for you!
+
+## The Importance of Pinyin
+
+As long as you are a student of Chinese, _pinyin_ will be important to you.
+
+- New characters will be taught with their pronunciations given in _pinyin_.
+- Utterances that you hear, such as in class or on the street, will be quicker to write down in a notebook if you can 
+  do so using _pinyin_ first and then transcribing later.  (You **are** carrying a notebook around for this, right?)
+- Definitions for characters and words that you are already somewhat familiar with will be easier to look up with 
+  _pinyin_.
+- Input methods for electronic devices are mostly based on _pinyin_.
+- Sorted lists will often be arranged by the _pinyin_ of the characters in alphabetical order.
+
+So don't view _pinyin_ as something temporary that you will eventually cast aside.
+
+This tutorial has been designed not only to teach _pinyin_ but to internalize _pinyin_.

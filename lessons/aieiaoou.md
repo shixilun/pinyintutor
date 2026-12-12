@@ -1,4 +1,4 @@
-## Explanation (1)
+## Explanation: ai, ei
 
 In this lesson, we consider the four two-vowel combinations of
 _pinyin_.  They are not too difficult to pronounce; however,
@@ -10,7 +10,7 @@ the combination of the <egpy>a</egpy> sound and the <egpy>yi</egpy>
 sound.  However, <egpy>ei</egpy> is _not_ the combination of the
 <egpy>e</egpy> sound and the <egpy>yi</egpy> sound.  Since this
 <py>e</py> is next to a vowel, <egpy>ei</egpy> sounds like the
-combination of <eg src="ehat">e</eg> and <egpy>yi</egpy>.
+combination of <eg src="ehat">eh</eg> and <egpy>yi</egpy>.
 
 Click on the buttons to hear <py>ai</py> and <py>ei</py> in the four
 tones.
@@ -20,19 +20,19 @@ tones.
 Here are some things some students find confusing:
 
 1. No _pinyin_ syllable ever ends with <py>y</py>.  Thus, you
-should never write these syllables as <py>ay</py> or <py>ey</py>.
+should never write these syllables as _ay_ or _ey_.
 
 2. Because <py>ai</py> has the letter <py>a</py> in it, there is a
-tendency to write <py>ai</py> (or <py>ay</py>) when you hear
+tendency to write <egpy>ai</egpy> (or _ay_) when you hear
 <egpy>ei</egpy>.
 
 3. Because <egpy>ai</egpy> sounds like the letter I, there is a
 tendency to use English spellings.  For instance, you might want to
 write <egpy>dai</egpy> as _die_ or <egpy>bai</egpy> as
 _bye_.  Remember that in _pinyin_, syllables that rhyme
-should be spelled the same.
+should be spelled similarly.
 
-## Explanation (2)
+## Explanation: ao, ou
 
 Next, consider <py>ao</py> and <py>ou</py>.  <egpy>ao</egpy> is the
 combination of the <egpy>a</egpy> sound and the <egpy>wu</egpy> sound.
@@ -59,15 +59,8 @@ as in the word <eg src="cloud">cloud</eg>.  However, remember that in
 _pinyin_, there are two distinct sounds that are always spelled
 in two distinct ways: <egpy>ao</egpy> and <egpy>ou</egpy>.
 
-## Listening Practice
+## Identifying Syllables
 
-Click on the long button below to hear a syllable.  Type the
-_pinyin_ for what you hear in the box.  Click on the small
-speaker button to hear what you've typed.  When you are satisfied that
-you've entered the correct answer, click on the button labeled "check
-answer"; the speaker symbol on the long button will change and reveal
-the correct answer.  Click on the button labeled "try next syllable"
-to hear the next syllable.  A running score will be kept for you; you
-can quit at any time.
+Here you can practice identifying the syllables <py>ai ei ao ou</py>
 
 <dictation rawsyl="ai ei ao ou"></dictation>

@@ -1,33 +1,36 @@
-<syllableset name="syl" include="sa se sai sao sou san sen sang seng song su suo suan"></syllableset>
-<syllableset name="syl" include="sha she shai shei shao shou shan shen shan sheng shu shua shuo shuai shuan shuang 
+<syllableset name="syl" include="sa se sai sao sou san sen sang seng song su suo suan sun"></syllableset>
+<syllableset name="syl" include="sha she shai shei shao shou shan shen shang sheng shu shua shuo shuai shuan shuang shun
 @syl"></syllableset>
-<syllableset name="syl" include="re rao rou ran ren rang reng rong ru rua ruo ruan @syl"></syllableset>
+<syllableset name="syl" include="re rao rou ran ren rang reng rong ru rua ruo ruan run @syl"></syllableset>
 
 ## Explanation
 
-The initial <py>s</py> sounds like it does in English.  The initial
-<py>sh</py> sounds like it does in Engish, with the tongue curved up a
-little more.  The initial <py>r</py> sounds like it does in English,
-except maybe a little more forcefully, and sometimes with a little bit
-of a buzz.
+Recall that <py>s</py> and <py>sh</py> are "hiss" initials.
+
+> <py>s</py>:  tip of the tongue is like English _s_ but slightly more forward
+
+> <py>sh</py>:  tip of the tongue is like English _sh_ but but curled up and back toward the roof of the mouth
+
+The initial <py>r</py> is just the voiced, "buzzing" version of <py>sh</py>.  These two initials share a tongue 
+position.
 
 Click on the buttons to hear these three initials followed by the
 final <egpy>eng</egpy>.
 
 <listen syl="sēng shēng rēng"></listen>
 
-**Note:** The initials <py>s sh r</py> never combine with finals
-beginning with <py>y</py>.
+## Combining/Comparing
 
-## Listening Practice
+Here you can combine initials <py>s sh r</py> with finals to hear what the
+resulting syllables sound like and how they compare with each other.
 
-Click on the long button below to hear a syllable.  Type the
-_pinyin_ for what you hear in the box.  Click on the small
-speaker button to hear what you've typed.  When you are satisfied that
-you've entered the correct answer, click on the button labeled "check
-answer"; the speaker symbol on the long button will change and reveal
-the correct answer.  Click on the button labeled "try next syllable"
-to hear the next syllable.  A running score will be kept for you; you
-can quit at any time.
+You will see that <py>s</py> and <py>sh</py> share many finals but not all, and that <py>r</py> combines with fewer 
+initials.
+
+<initialfinal i="s sh r" f="a e ai ei ao ou an en ang eng ong wu wa wo wai wan wang wen"></initialfinal>
+
+## Identifying Syllables
+
+Here you can practice identifying syllables with initials <py>s sh r</py>.
 
 <dictation rawsyl="@syl"></dictation>

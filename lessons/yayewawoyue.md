@@ -24,10 +24,10 @@ hearing.  The same goes for <py>yue</py>.
 
 Note also that <egpy>ye</egpy> and <egpy>yue</egpy> do _not_
 rhyme with <egpy>e</egpy>.  (Click to hear the difference.)  The
-letter <py>e</py> has _two_ pronunciations, depending on what
-letters are around it.  <py>e</py> is pronounced like <egpy>e</egpy>
+letter <py>e</py> has _two_ perceived pronunciations, depending on what
+letters are around it.  <py>e</py> is perceived to be pronounced like <egpy>e</egpy>
 when it is alone or when it is not next to a vowel or the letter
-<py>y</py>; otherwise, it sounds like <eg src="ehat">e</eg>.
+<py>y</py>; otherwise, it is perceived to sound like <eg src="ehat">e</eg>.
 
 Click on the buttons below to hear the syllable <py>wo</py> in the
 four tones.
@@ -40,15 +40,8 @@ start close together, come apart for the _o_ sound, and then come
 back together.  When you say <egpy>wo</egpy>, your lips spread apart
 but never come back together.
 
-## Listening Practice
+## Identifying Syllables
 
-Click on the long button below to hear a syllable.  Type the
-_pinyin_ for what you hear in the box.  Click on the small
-speaker button to hear what you've typed.  When you are satisfied that
-you've entered the correct answer, click on the button labeled "check
-answer"; the speaker symbol on the long button will change and reveal
-the correct answer.  Click on the button labeled "try next syllable"
-to hear the next syllable.  A running score will be kept for you; you
-can quit at any time.
+Here you can practice identifying the syllables <py>ya ye wa wo yue</py>
 
 <dictation rawsyl="ya ye wa wo yue"></dictation>

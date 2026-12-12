@@ -1,3 +1,6 @@
+sample         sample
+jqx            JQX
+
 intro          Introduction to Pinyin
 howto          How to Use This Tutorial
 tones          Tones
@@ -11,13 +14,21 @@ yinyingyun     yin, ying, yun
 yangyong       yang, yong
 wanwenwangweng wan, wen, wang, weng
 yanyuan        yan, yuan
+finalspell1    Spelling Finals with Initials
 ptk            p, t, k
 bdg            b, d, g
+ptk-vs-bdg     p, t, k vs b, d, g
 mfnlh          m, f, n, l, h
+complementary1 Hissing & Sneezing (1)
 sshr           s, sh, r
-zc             z, c
 zhch           zh, ch
-spell          Spelling Rules
-jqx            j, q, x
+zc             z, c
+#spell         Spelling Rules
+#jqx           x, j, q
+x              x
+jq             j, q
+complementary2 Hissing & Sneezing (2)
+u              Spelling Traps
 special        Special Syllables
+why            Why another tutorial?
 bopomofo       Appendix: bopomofo

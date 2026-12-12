@@ -1,19 +1,19 @@
 ## Explanation
 
-We start with the syllables that have no initial and just one vowel sound.  How they are spelled as may seem 
+We start with the syllables that have no initial and just one vowel sound.  How they are spelled may seem 
 confusing at first, but we will give you some hints on how to remember them.
 
 The first syllable is <py>yi</py>.  It sounds like the _i_ in the English word <eg src="machine">machine</eg>.  In 
-_pinyin_, <py>y</py> _before_ <py>i</py> _is always silent_.  Also, <py>i</py> _never begins a 
-syllable_; if you have the urge to begin a syllable with <py>i</py>, you'll need a <py>y</py> to help you out.
+_pinyin_, <py>y</py> _before_ <py>i</py> _is always silent_.  Also, _a syllable never begins with_ <py>i</py>; if 
+you have the urge to begin a syllable with <py>i</py>, you'll need a <py>y</py> to help you out.
 
 Click on the buttons below to hear the syllable <py>yi</py> in its four tones.
 
 <tonerows rawsyl="yi"></tonerows>
 
 The next syllable is <py>wu</py>.  It sounds like the _u_ in the English word <eg src="nude">nude</eg>.  In _pinyin_, 
-<py>w</py> _before_ <py>u</py> _is always silent_.  Also, <py>u</py>_never begins a syllable_; if you have the urge 
-to begin a syllable with <py>u</py>, you'll need a <py>w</py> to help you out. 
+<py>w</py> _before_ <py>u</py> _is always silent_.  Also, _a syllable never begins with_ <py>u</py>; if you have the 
+urge to begin a syllable with <py>u</py>, you'll need a <py>w</py> to help you out. 
 
 Click on the buttons below to hear the syllable <py>wu</py> in its four tones.
 
@@ -27,12 +27,18 @@ Click on the buttons below to hear the syllable <py>yu</py> in its four tones.
 
 <tonerows rawsyl="yu"></tonerows>
 
-## Listening Practice
+## Identifying tones — easier
 
-Click on the long button below to hear a syllable.  Type the _pinyin_ for what you hear in the box.  Click on the 
-small speaker button to hear what you've typed.  When you are satisfied that you've entered the correct answer, 
-click on the button labeled "check answer"; the speaker symbol on the long button will change and reveal the correct
-answer.  Click on the button labeled "try next syllable" to hear the next syllable.  A running score will be kept 
-for you; you can quit at any time.
+Here you can practice hearing the syllables <py>yi wu yu</py> and identifying their tones.
+
+<dictation toneonly rawsyl="yi wu yu"></dictation>
+
+<instructions src="tones-easier"></instructions>
+
+## Identifying Syllables
+
+Here you can practice identifying the syllables <py>yi wu yu</py>
 
 <dictation rawsyl="yi wu yu"></dictation>
+
+<instructions src="dictation"></instructions>

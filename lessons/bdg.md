@@ -11,11 +11,11 @@ _d_ _g_.
 
 Pronounce the following pairs of English words:
 
-> <eg src="pill">pill</eg>&emsp;<eg src="spill">spill</eg>
-
-> <eg src="till">till</eg>&emsp;<eg src="still">still</eg>
-
-> <eg src="kill">kill</eg>&emsp;<eg src="skill">skill</eg>
+| | |
+|-|-|
+|<eg src="pill">pill</eg>|<eg src="spill">spill</eg>|
+|<eg src="till">till</eg>|<eg src="still">still</eg>|
+|<eg src="kill">kill</eg>|<eg src="skill">skill</eg>|
 
 You might not have noticed it before, but the _p t k_ in the
 words in the first column are _not_ pronounced like the _p t
@@ -47,32 +47,32 @@ g_.  There is a difference: the English letters _b d g_ are
 _voiced_; the _pinyin_ letters <py>b d g</py> are
 _unvoiced_.
 
-To see the difference, put your finger on your Adam's apple and say
+To understand the difference, put your finger on your Adam's apple and say
 the following pairs of words:
 
-> <eg src="bill">bill</eg>&emsp;<eg src="spill">spill</eg>
-
-> <eg src="dill">dill</eg>&emsp;<eg src="still">still</eg>
-
-> <eg src="gill">gill</eg>&emsp;<eg src="skill">skill</eg>
+| | |
+|-|-|
+|<eg src="bill">bill</eg>|<eg src="spill">spill</eg>|
+|<eg src="dill">dill</eg>|<eg src="still">still</eg>|
+|<eg src="gill">gill</eg>|<eg src="skill">skill</eg>|
 
 Your Adam's apple starts to vibrate on the consonants _b d g_ in
 the words in the first column, but it doesn't vibrate until you get to
 the _i_ in the words in the second column.
 
-**The majority of initials come in aspirated-unaspirated pairs.**
+**The majority of initials in Mandarin come in aspirated-unaspirated pairs.**
 
-## Listening Practice
+## Combining/Comparing
 
-Remember the following rules:
-**When silent,** <py>y</py> **and** <py>w</py> **disappear**"
-**When pronounced,** <py>y</py> **becomes** <py>i</py> **and** <py>w</py> **becomes** <py>u</py>
+Here you can combine initials <py>b d g</py> with finals to hear what the
+resulting syllables sound like and how they compare with each other.
 
-In the box below, click on the long button to hear the syllable.  Type
-what you hear in the box below, and first check your answer by
-clicking on the small speaker.  When you think you have the correct
-answer, click on "check answer" to see if you are right.  Then click
-on "try next syllable" to go on.  A running score will be kept for you; you
-can quit at any time.
+<initialfinal i="b d g"
+f="a e ai ei ao ou an en ang eng ong yi yao ye yan yin ying wu wa wo wai wan wang"
+exclude="bo"></initialfinal>
+
+## Identifying Syllables
+
+Here you can practice identifying syllables with initials <py>b d g</py>.
 
 <dictation rawsyl="@syl"></dictation>

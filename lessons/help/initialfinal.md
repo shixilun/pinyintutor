@@ -1,0 +1,5 @@
+- Choose an initial from the initial dropdown menu
+- Choose a final from the final dropdown menu
+- Click on 'create' to create a row
+- Use the handles on the left of each row to rearrange the order
+- Click on the x on the right of any row to delete it

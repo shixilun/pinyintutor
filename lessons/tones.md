@@ -1,4 +1,9 @@
-use utf8;
+<cartesian name="sylaeo" i="p t k b d g" f="a e ai ei ao ou an en ang eng ong"></cartesian>
+<cartesian name="syli" i="p t b d" f="i iao ie ian ing"></cartesian>
+<cartesian name="sylu" i="k g" f="u ua uo uai uan uang"></cartesian>
+<syllableset name="syl"
+include="@sylaeo @syli @sylu pin bin pu bu tu du tuo duo tuan duan"
+exclude="pe tei ten pong be bou bong"></syllableset>
 
 ## English Syllables Have Stress
 
@@ -13,7 +18,7 @@ how you feel after hearing it.
 <egsentence src="swapdesert">The soldier deserted his post in the desert.</egsentence>
 
 Every English word with more than one syllable has at least one
-stressed syllable.  Whenever you learn a new word and its
+stressed syllable.  Whenever you learn a new word in English and its
 pronunciation, one thing you have to learn is which syllables are
 stressed.
 
@@ -35,9 +40,9 @@ it is to learn the stressed syllables in an English word.
 Chinese has four tones.  To get an idea of what they sound like,
 consider the following dialogue.
 
-<egsentence src="yougo">"You go!"</egsentence>
-<egsentence src="whome">"Who, me?"</egsentence>
-<egsentence src="yesyou">"Yes, you!"</egsentence>
+> <egsentence src="yougo">"You go!"</egsentence>
+> <egsentence src="whome">"Who, me?"</egsentence>
+> <egsentence src="yesyou">"Yes, you!"</egsentence>
 
 The _first tone_ is high and level, like the word <eg
 src="dialogue-you">You</eg> in "You go!"  It is marked with a straight
@@ -79,25 +84,19 @@ tone.
 
 <listen syl="dù tiào piàn chèng"></listen>
 
-## Listening Practice
+## Identifying tones — easier
 
-under construction
+Here you can practice identifying the tones of a variety of Mandarin syllables
 
-<!--
-Click on the long button to hear a syllable.  Type the number of the
-tone you hear; the _pinyin_ in the box will automatically change
-to show the correct mark.  (The cursor will already be positioned
-after the vowel that gets the tone mark.)  When you are satisfied that
-you've entered the correct answer, click on the button labeled "check
-answer"; the speaker symbol on the long button will change and reveal
-the correct answer.  Click on the button labeled "try next syllable"
-to hear the next syllable.  A running score will be kept for you; you
-can quit at any time.
+<dictation toneonly rawsyl="@syl"></dictation>
+<include src="help/tones-easier.md" hideable="visible"></include>
+<include src="help/tonehints.md"></include>
 
-You can use the following sentence fragments to remind yourself what
-the four tones sound like:
+## Identifying tones — harder
 
-**1.** <eg src="dialogue-you">You</eg> go!  **2.** Who, <eg
-src="dialogue-me">me</eg>?  **3.** <eg src="whome">Who, me?</eg>
-**4.** <eg src="dialogue-yes">Yes</eg>, you!
--->
+Here you can practice identifying the tones of a variety of Mandarin syllables, but this time you don't get the 
+opportunity to have your answer read back to you before submitting it.  Instead, you should read your answer out loud 
+to yourself before submitting it.
+
+<dictation toneonly noauralcues rawsyl="@syl"></dictation>
+<include src="help/tones-harder.md" hideable="visible"></include>

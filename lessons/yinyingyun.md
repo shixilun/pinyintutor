@@ -13,17 +13,10 @@ followed by an <py>n</py> sound.
 
 Click on the buttons below to hear <py>yun</py> in the four tones.
 
-<tonerows rawsyl="yun></tonerows>
+<tonerows rawsyl="yun"></tonerows>
 
-## Listening Practice
+## Identifying Syllables
 
-Click on the long button below to hear a syllable.  Type the
-_pinyin_ for what you hear in the box.  Click on the small
-speaker button to hear what you've typed.  When you are satisfied that
-you've entered the correct answer, click on the button labeled "check
-answer"; the speaker symbol on the long button will change and reveal
-the correct answer.  Click on the button labeled "try next syllable"
-to hear the next syllable.  A running score will be kept for you; you
-can quit at any time.
+Here you can practice identifying the syllables <py>yin ying yun</py>
 
 <dictation rawsyl="yin ying yun"></dictation>

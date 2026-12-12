@@ -8,56 +8,44 @@
 ## Explanation
 
 These three initials sound like their counterparts in English:
-<py>p</py> is like _p_ in <eg src="pill">pill</eg>, <py>t</py> is like
-_t_ in <eg src="till">till</eg>, <py>k</py> is like _k_ in
-<eg src="kill">kill</eg>.  (These examples might seem strange at first, but they
-will prove useful later on.)
+
+| | |
+|-|-|
+|<py>p</py>|_p_ in <eg src="pill">pill</eg>|
+|<py>t</py>|_t_ in <eg src="till">till</eg>|
+|<py>k</py>|_k_ in <eg src="kill">kill</eg>|
+
+(These examples might seem strange at first, but they will prove useful later on.)
 
 Click on the following buttons to hear these three initials followed
 by <egpy>a</egpy> in the first tone.
 
 <listen syl="pā tā kā"></listen>
 
-## Listening Practice (1)
+## Combining/Comparing (1)
 
-In this section, you will hear the three initials <py>p</py>
-<py>t</py> <py>k</py> followed by various finals and in the four
-tones.  Click on the long button to hear the syllable.  Type what you
-hear in the box below, and first check your answer by clicking on the
-small speaker.  When you think you have the correct answer, click on
-"check answer" to see if you are right.  Then click on "try next
-syllable" to go on.  A running score will be kept for you; you can
-quit at any time.
+Here you can combine initials <py>p t k</py> with finals not beginning with <py>y</py> or <py>w</py> to hear what the 
+resulting syllables sound like and how they compare with each other.
+
+<initialfinal i="p t k" f="a e ai ei ao ou an en ang eng ong"></initialfinal>
+
+## Identifying Syllables (1)
+
+Here you can practice identifying syllables whose initials are <py>p t k</py>
+and whose finals do not begin with <py>y</py> or <py>w</py>.
 
 <dictation rawsyl="@syl1"></dictation>
 
-## Spelling rules
+## Combining/Comparing (2)
 
-Some of the finals change spelling when following an initial
-consonant.  Here are the first two basic rules:
+Here you can combine initials <py>p t k</py> with finals beginning with <py>y</py> or <py>w</py> to hear what the
+resulting syllables sound like and how they compare with each other.
 
-**When silent**, <py>y</py> **and** <py>w</py> **disappear**
+<initialfinal i="p t k" f="yi yao ye yan yin ying wu wa wo wai wan wang" exclude="po"></initialfinal>
 
-> <py>p</py> + <egpy>yin</egpy> &#x2192; <egpy>pin</egpy>
+## Identifying Syllables (2)
 
-> <py>t</py> + <egpy>wu</egpy> &#x2192; <egpy>tu</egpy>
-
-**When pronounced,** <py>y</py> **becomes** <py>i</py>
-**and** <py>w</py> **becomes** <py>u</py>
-
-> <py>t</py> + <egpy>yan</egpy> &#x2192; <egpy>tian</egpy>
-
-> <py>k</py> + <egpy>wan</egpy> &#x2192; <egpy>kuan</egpy>
-
-We will see some other rules later.
-
-## Listening Practice (2)
-
-In the box below, click on the long button to hear the syllable.  Type
-what you hear in the box below, and first check your answer by
-clicking on the small speaker.  When you think you have the correct
-answer, click on "check answer" to see if you are right.  Then click
-on "try next syllable" to go on.  A running score will be kept for
-you; you can quit at any time.
+Here you can practice identifying syllables with initials <py>p t k</py> and finals beginning with <py>y</py> or 
+<py>w</py>.
 
 <dictation rawsyl="@syl2"></dictation>

@@ -1,7 +1,7 @@
 ## Explanation
 
-These two syllables are exceptions to how the letter <py>a</py>
-sounds.
+We have already seen <py>a</py> appear in the syllable <egpy>an</egpy>.  The next two syllables both end with 
+<py>an</py> but do not rhyme with <py>an</py>.  In fact, the next two syllables don't rhyme with each other, either!
 
 The syllable <py>yan</py> sounds like the English word <eg src="yen">yen</eg>.
 It begins with the <egpy>yi</egpy> sound, but it does _not_ end
@@ -21,15 +21,8 @@ Click on the buttons to hear <py>yuan</py> in the four tones.
 
 <tonerows rawsyl="yuan"></tonerows>
 
-## Listening Practice
+## Identifying Syllables
 
-Click on the long button below to hear a syllable.  Type the
-<i>pinyin</i> for what you hear in the box.  Click on the small
-speaker button to hear what you've typed.  When you are satisfied that
-you've entered the correct answer, click on the button labeled "check
-answer"; the speaker symbol on the long button will change and reveal
-the correct answer.  Click on the button labeled "try next syllable"
-to hear the next syllable.  A running score will be kept for you; you
-can quit at any time.
+Here you can practice identifying the syllables <py>yan yuan</py>
 
 <dictation rawsyl="yan yuan"></dictation>

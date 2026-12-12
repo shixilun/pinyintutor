@@ -1,0 +1,5 @@
+<hideable>
+
+exposed
+
+</hideable>

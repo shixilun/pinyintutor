@@ -17,91 +17,45 @@
 <syllableset name="cusyl" include="cu cuo cui cuan cun"></syllableset>
 <syllableset name="chusyl" include="chu chua chuo chuai chui chuan chuang chun"></syllableset>
 
-## Explanation (1)
+## Explanation: x
 
-Say the syllable <egpy>yi</egpy>.  Notice where the tip of your tongue
-is: touching right behind your lower teeth.  Notice also that your
-tongue bends up and seems to touch the roof of your mouth.
+Recall that <py>x</py> is a "hiss" initial.  The tip of the tongue is tucked down behind the lower teeth.  This is the 
+same position the tongue is in for the final <py>yi</py>.  This will help you remember that <py>x</py> combines 
+**only** with finals beginning with <py>y</py>.
 
-Keeping your tongue in this position, try making an <py>sh</py> sound.
-This is the sound of the _pinyin_ <py>x</py>.  At first, it will
-be very difficult to distinguish it from an <py>sh</py>.  But there is
-a rule that you might find helpful:
+| || | |
+|:-:|:-:|:-:|:-:|
+|<py>x + yī</py><listen syl="xī"></listen>|<py>x + yóng</py><listen syl="xióng"></listen>|<py>x + yě</py><listen syl="xiě"></listen>|<py>x + yàn</py><listen syl="xiàn"></listen>|
 
-**The initials** <py>j q x</py> **combine only with finals
-beginning with** <py>y</py>**.**
+## Combining/Comparing: x
 
-## Listening Practice (1a)
+Here you can combine initial <py>x</py> with finals to hear what the
+resulting syllables sound like and how they compare with each other.
 
-Syllables beginning with <py>x</py> are affected by the following
-spelling rules:
+<initialfinal i="x" f="yi ya ye yao you yin ying yang yong yan"></initialfinal>
 
-**Silent** <py>y</py> **disappears.**  _Example:_
-<py>x</py> followed by <egpy>yi</egpy> becomes <egpy>xi</egpy>.
+## Listening Practice: x
 
-**Pronounced** <py>y</py> **becomes** <py>i</py>**.**
-_Example:_ <py>x</py> followed by <egpy>ya</egpy> becomes
-<egpy>xia</egpy>.
-
-<py>you</py> **becomes** <py>iu</py>**.**  _Example:_
-<py>x</py> followed by <egpy>you</egpy> becomes <egpy>xiu</egpy>.
-
-In this exercise, you will practice hearing syllables beginning with
-<py>x</py>.  Click on the long button below to hear a syllable.  Type
-the _pinyin_ for what you hear in the box.  Click on the small
-speaker button to hear what you've typed.  When you are satisfied that
-you've entered the correct answer, click on the button labeled "check
-answer"; the speaker symbol on the long button will change and reveal
-the correct answer.  Click on the button labeled "try next syllable"
-to hear the next syllable.  A running score will be kept for you; you
-can quit at any time.
+Practice your comprehension of syllables with initial <py>x</py>.
 
 <dictation rawsyl="@xsyl"></dictation>
 
-## Listening Practice (1b)
+## Initial Practice: x, sh, s
 
-Click on the following buttons and listen to the differences in
-pronunciation:
+Practice your ability to distinguish the initials <py>x sh s</py>.
 
-<listen syl="xiā shā sā"></listen>
+<initialtest i="x sh s" f="yi ya ye yao you yin ying yang yong yan a e ai ei ao ou an ang ong en eng "></initialtest>
 
-In this exercise, you will practice hearing syllables beginning with
-<py>x</py>, <py>sh</py>, and <py>s</py>.  Click on the long button
-below to hear a syllable.  Type the _pinyin_ for what you hear in
-the box.  Click on the small speaker button to hear what you've typed.
-When you are satisfied that you've entered the correct answer, click
-on the button labeled "check answer"; the speaker symbol on the long
-button will change and reveal the correct answer.  Click on the button
-labeled "try next syllable" to hear the next syllable.  A running
-score will be kept for you; you can quit at any time.
+## Listening Practice: x, sh, s
+
+Practice your ability to distinguish syllables with initials <py>x sh s</py>.
 
 <dictation rawsyl="@xsyl @shsyl @ssyl"></dictation>
 
-## Explanation (2)
+## Explanation: j, q
 
-The initials <py>j q x</py> are complements to the initials <py>zh ch
-sh</py>.  Just as <py>x</py> is pronounced like <py>sh</py> but with
-the tip of the tongue right behind the lower teeth, <py>j</py> and
-<py>q</py> are pronounced like <py>zh</py> and <py>ch</py>,
-respectively, but with the tongue right behind the lower teeth.
-
-You may also find it helpful to think of <py>j</py> as <py>d</py> +
-<py>x</py> and <py>q</py> as <py>t</py> + <py>x</py>.
-
-Here are some principles that may be useful:
-
-**1. The difference between** <py>j q</py> **and** <py>zh
-ch</py> **is tongue position.**  For <py>j q</py> the tip of the
-tongue is behind the lower teeth; for <py>zh ch</py> the tip of the
-tongue curls up.
-
-**2. The difference between** <py>j zh</py> **and** <py>q
-ch</py> **is aspiration.**  A puff of air or an _h_ sound
-comes with <py>q ch</py> but not with <py>j zh</py>.
-
-**3.** <py>j q x</py> **combine only with finals beginning
-with** <py>y</py>; <py>zh ch sh</py> **never combine with finals
-beginning with** <py>y</py>**.**
+Recall that <py>j</py> and <py>q</py> are "sneeze" initials, the first a "half sneeze", the second a "full sneeze". The 
+tip of the tongue is placed the same as <py>x</py>.
 
 Click on the following buttons to hear how these syllables compare.
 
@@ -116,7 +70,7 @@ to represent the English _qu_ sound; use <py>ku</py> instead.
 
 ## Listening Practice (2a)
 
-Syllables beginning with <py>j</py> or <py>q</py> are affected by the same
+Syllables with initials <py>j</py> or <py>q</py> are affected by the same
 spelling rules as <py>x</py>:
 
 **Silent** <py>y</py> **disappears.**
@@ -125,7 +79,7 @@ spelling rules as <py>x</py>:
 
 <py>you</py> **becomes** <py>iu</py>**.**
 
-In this exercise, you will practice hearing syllables beginning with
+In this exercise, you will practice hearing syllables with initials
 <py>j q x</py>.  Click on the long button below to hear a syllable.
 Type the _pinyin_ for what you hear in the box.  Click on the
 small speaker button to hear what you've typed.  When you are
@@ -139,7 +93,7 @@ be kept for you; you can quit at any time.
 
 ## Listening Practice (2b)
 
-In this exercise, you will practice hearing syllables beginning with
+In this exercise, you will practice hearing syllables with initials
 <py>j q x</py>, <py>zh ch sh</py>, and <py>z c s</py>.  Click on the
 long button below to hear a syllable.  Type the _pinyin_ for what
 you hear in the box.  Click on the small speaker button to hear what
@@ -161,18 +115,14 @@ namely <egpy>yu</egpy>, <egpy>yue</egpy>, <egpy>yuan</egpy>, and
 **When one of** <py>yu yue yuan yun</py> **follows one of**
 <py>j q x</py>**, the** <py>y</py> **is dropped.**
 
-> <py>j</py> + <egpy>yu</egpy> &#x2192; <egpy>ju</egpy>
-
-> <py>q</py> + <egpy>yuan</egpy> &#x2192; <egpy>quan</egpy>
-
-> <py>x</py> + <egpy>yun</egpy> &#x2192; <egpy>xun</egpy>
+> <py>j + <egpy>yu</egpy> ⟶ <egpy>ju</egpy></py>
+> <py>q + <egpy>yuan</egpy> ⟶ <egpy>quan</egpy></py>
+> <py>x + <egpy>yun</egpy> ⟶ <egpy>xun</egpy></py>
 
 Perhaps you can see the confusion this causes:
 
 > <py>u</py> can come from <egpy>wu</egpy> or <egpy>yu</egpy>
-
 > <py>uan</py> can come from <egpy>wan</egpy> or <egpy>yuan</egpy>
-
 > <py>un</py> can come from <egpy>wen</egpy> or <egpy>yun</egpy>
 
 Some students first learning _pinyin_ will write
@@ -191,7 +141,7 @@ Also note that <egpy>jue</egpy> rhymes with <eg src="eh">eh</eg> and
 
 ## Listening Practice (3a)
 
-In this exercise, you will practice hearing syllables beginning with
+In this exercise, you will practice hearing syllables with initials
 <py>j q x</py>.  Click on the long button below to hear a syllable.
 Type the _pinyin_ for what you hear in the box.  Click on the
 small speaker button to hear what you've typed.  When you are
@@ -205,7 +155,7 @@ be kept for you; you can quit at any time.
 
 ## Listening Practice (3b)
 
-In this exercise, you will practice hearing syllables beginning with
+In this exercise, you will practice hearing syllables with initials
 <py>j q x</py>, <py>zh ch sh</py>, and <py>z c s</py>.  Click on the
 long button below to hear a syllable.  Type the _pinyin_ for what
 you hear in the box.  Click on the small speaker button to hear what

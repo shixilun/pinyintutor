@@ -29,16 +29,13 @@ In historical pronunciation analysis, finals split further into _medials_ and _r
 The _rimes_ are essentially all the finals we have seen that do not begin with <py>y</py> or <py>w</py>, with a 
 couple exceptions we will see later.
 
-The _medials_ are denoted by the letters <py>i</py>, <py>u</py>, and <py>ü</py>.  They correspond to finals 
-beginning with <py>y</py> (but not <py>yu</py>), <py>w</py>, and <py>yu</py>.
+The _medials_ are denoted by the letters <py>i</py>, <py>u</py>, and <py>ü</py>.
 
 Here are some _pinyin_ finals that have been split into medials and rimes.
 
-> <py>you</py> &#x2192; <py>i</py> + <py>ou</py>
-
-> <py>wei</py> &#x2192; <py>u</py> + <py>ei</py>
-
-> <py>yuan</py> &#x2192; <py>ü</py> + <py>an</py>
+> <py>you ⟶ i + ou</py>
+> <py>wei ⟶ u + ei</py>
+> <py>yuan ⟶ ü + an</py>
 
 Any _pinyin_ final that does not begin with <py>y</py> or <py>w</py> is said to have an _empty_ medial.
 
@@ -55,11 +52,9 @@ Here are some special cases of splitting _pinyin_ finals into medials and rimes.
 These three _pinyin_ finals have medials but no rimes; we say they have _empty_ rimes.  The _pinyin_ final is on the 
 left and the corresponding medial is on the right.
 
-> <py>yi</py> &#x2192; <py>i</py> <!-- &emsp; (or <py>i</py> + ∅) -->
-
-> <py>wu</py> &#x2192; <py>u</py> <!-- &emsp; (or <py>u</py> + ∅) -->
-
-> <py>yu</py> &#x2192; <py>ü</py> <!-- &emsp; (or <py>ü</py> + ∅) -->
+> <py>yi ⟶ i</py> <!-- &emsp; (or <py>i</py> + ∅) -->
+> <py>wu ⟶ u</py> <!-- &emsp; (or <py>u</py> + ∅) -->
+> <py>yu ⟶ ü</py> <!-- &emsp; (or <py>ü</py> + ∅) -->
 
 ---
 
@@ -67,11 +62,9 @@ Because the perceived pronunciation of <py>e</py> in <egpy>ye</egpy> and <egpy>y
 pronunciation of <egpy>e</egpy> by itself, when splitting into medials and rimes we use the symbol <py>ê</py> to
 distinguish the two.
 
-> <py>e</py> &#x2192; <py>e</py>
-
-> <py>ye</py> &#x2192; <py>i</py> + <py>ê</py>
-
-> <py>yue</py> &#x2192; <py>ü</py> + <py>ê</py>
+> <py>e ⟶ e</py>
+> <py>ye ⟶ i + ê</py>
+> <py>yue ⟶ ü + ê</py>
 
 ## Initials, Medials, Rimes in pinyin — special cases (2)
 
@@ -81,11 +74,9 @@ Here are some special cases of splitting _pinyin_ finals into medials and rimes.
 
 These three _pinyin_ finals split in ways you might not expect at first.
 
-> <py>yin</py> &#x2192; <py>i</py> + <py>en</py>
-
-> <py>ying</py> &#x2192; <py>i</py> + <py>eng</py>
-
-> <py>yun</py> &#x2192; <py>ü</py> + <py>en</py>
+> <py>yin ⟶ i + en</py>
+> <py>ying ⟶ i + eng</py>
+> <py>yun ⟶ ü + en</py>
 
 But if you listen carefully, you will hear plenty of native speakers pronounce each of these three _pinyin_ finals 
 as two short syllables smashed together into one, just like the split into medial and rime indicates.  For example, 
@@ -93,23 +84,18 @@ as two short syllables smashed together into one, just like the split into media
 
 ---
 
-For historical reasons, the _pinyin_ finals <egpy>weng</egpy> and <egpy>ong</egpy> split into medials and rimes the 
-exact same way.  But since <py>weng</py> never takes an initial and <py>ong</py> always takes an initial, there 
-should be little confusion.
+For historical reasons, the _pinyin_ finals <egpy>weng</egpy> and <egpy>ong</egpy> split into medials and rimes in 
+exactly the  same way.  But since <py>weng</py> never combines with initials and <py>ong</py> always needs an initial, 
+there should be little confusion.
 
-> <py>weng</py> &#x2192; <py>u</py> + <py>eng</py>
-
-> <py>dong</py> &#x2192; <py>d</py> + <py>ong</py> &#x2192; <py>d</py> + <py>u</py> + <py>eng</py>
+> <py>weng ⟶ u + eng</py>
+> <py>dong ⟶ d + ong ⟶ d + u + eng</py>
 
 You will _never_ hear a native speaker pronounce <egpy>dong</egpy> as <egpy>du</egpy> + <egpy>eng</egpy>.
 
 Similarly, <py>yong</py> splits as follows.
 
-> <py>yong</py>
-> &#x2192; <py>i</py> + <py>ong</py>
-> &#x2192; <py>i</py> + ( <py>u</py> + <py>eng</py> )
-> &#x2192; ( <py>i</py> + <py>u</py> ) + <py>eng</py>
-> &#x2192; <py>ü</py> + <py>eng</py>
+> <py>yong ⟶ i + ong ⟶ i + (u + eng) ⟶ (i + u) + eng ⟶ ü + eng</py>
 
 But there are not many native speakers who pronounce <egpy>yong</egpy> as <egpy>yu</egpy> + <egpy>ong</egpy>.
 
@@ -119,32 +105,26 @@ Here are some special cases of splitting _pinyin_ finals into medials and rimes.
 
 ---
 
-In the introduction, we said that every _pinyin_ syllable has an initial and a final.  However, not everyone agrees 
-about the syllables <py>zhi chi shi ri</py> and <py>zi ci si</py>.  Some call the sound following the initial just 
-an extension of the initial and say that these syllables have empty final (and thus empty medial and rime).  Others 
-call the sound a true final and call that final and its rime an "apical vowel".
+In the introduction, we said that every _pinyin_ syllable has a final.  In the case of <py>zhi chi shi ri zi ci</py>,
+_pinyin_ gives these seven syllables a placeholder final; when this placeholder final is discussed in isolation, it 
+is usually denoted by <py>-i</py>.
 
-In the official documentation for _pinyin_, it is a final written <py>-i</py>; the hyphen disappears when this final 
-is added to an appropriate initial.  The hyphen helps remind us that this sound has nothing to do with the medial 
-<py>i</py> or the final <py>yi</py>.  We will write this final <py>(-i)</py> to acknowledge that not everyone 
-recognizes this as a true final.
+However, not all analyses agree with this.  Some say that <py>zhi chi shi ri zi ci</py> in fact do not have finals, 
+only initials.
+
+In order to accommodate that interpretation, for this lesson only, we will denote the final and rime of these 
+syllables by <py>(-i)</py>.
 
 The right-hand side of the following examples of splitting can be interpreted both as initial + final and as initial + 
 rime with no medial.
 
-> <py>zhi</py> &#x2192; <py>zh</py> + <py>(-i)</py>
-
-> <py>chi</py> &#x2192; <py>ch</py> + <py>(-i)</py>
-
-> <py>shi</py> &#x2192; <py>sh</py> + <py>(-i)</py>
-
-> <py>ri</py> &#x2192; <py>r</py> + <py>(-i)</py>
-
-> <py>zi</py> &#x2192; <py>z</py> + <py>(-i)</py>
-
-> <py>ci</py> &#x2192; <py>c</py> + <py>(-i)</py>
-
-> <py>si</py> &#x2192; <py>s</py> + <py>(-i)</py>
+> <py>zhi ⟶ zh + (-i)</py>
+> <py>chi ⟶ ch + (-i)</py>
+> <py>shi ⟶ sh + (-i)</py>
+> <py>ri ⟶ r + (-i)</py>
+> <py>zi ⟶ z + (-i)</py>
+> <py>ci ⟶ c + (-i)</py>
+> <py>si ⟶ s + (-i)</py>
 
 ## Initials, Medials, Rimes in pinyin — special cases (4)
 
@@ -155,13 +135,10 @@ Here are some special cases of splitting _pinyin_ finals into medials and rimes.
 As explained elsewhere, <py>bo po mo fo</py> are really pronounced <py>buo puo muo fuo</py>, and their traditional 
 split into initials, medials, and rimes reflects that.
 
-> <py>bo</py> &#x2192; <py>b</py> + <py>wo</py> &#x2192; <py>b</py> + <py>u</py> + <py>o</py>
-
-> <py>po</py> &#x2192; <py>p</py> + <py>wo</py> &#x2192; <py>p</py> + <py>u</py> + <py>o</py>
-
-> <py>mo</py> &#x2192; <py>m</py> + <py>wo</py> &#x2192; <py>m</py> + <py>u</py> + <py>o</py>
-
-> <py>fo</py> &#x2192; <py>f</py> + <py>wo</py> &#x2192; <py>f</py> + <py>u</py> + <py>o</py>
+> <py>bo ⟶ b + wo ⟶ b + u + o</py>
+> <py>po ⟶ p + wo ⟶ p + u + o</py>
+> <py>mo ⟶ m + wo ⟶ m + u + o</py>
+> <py>fo ⟶ f + wo ⟶ f + u + o</py>
 
 ## Examples in pinyin
 
@@ -209,7 +186,7 @@ Here are some examples of how _pinyin_ syllables split into initials, finals, me
 
 </pydecomposition>
 
-## Splitter app
+## Splitter widget
 
 You can use this to enter a _pinyin_ syllable and see how it splits into its initial, final, medial, and rime.
 
@@ -267,7 +244,7 @@ implementation of <py>bopomofo</py> discarded that idea.
 
 ## bopomofo-pinyin converter
 
-You can use this app to convert between <py>bopomofo</py> and _pinyin_.
+You can use this widget to convert between <py>bopomofo</py> and _pinyin_.
 
 To enter <py>bopomofo</py> symbols, first place the cursor in the <py>bopomofo</py> box on the left, then click on 
 any of the boxed <py>bopomofo</py> symbols below.

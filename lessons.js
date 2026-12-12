@@ -1469,8 +1469,8 @@ function tagErrorHtml(tagText, message) {
 //
 //   <hideable show="show instructions" hide="hide instructions"><include src="help/initialfinal.md"></include></hideable>
 //
-// (help/ relative to the lesson, as with <include>). src is required and
-// is its only attribute.
+// (help/ relative to the lesson, as with <include>). src is required; the
+// only other attribute is boolean visible, passed on to the <hideable>.
 const INSTRUCTIONS_TAG = /<instructions\b[^>]*>\s*<\/instructions>/gi;
 
 function expandInstructions(rawBody) {
@@ -1480,8 +1480,12 @@ function expandInstructions(rawBody) {
     const el = holder.firstElementChild;
     const src = el.getAttribute('src');
     if (!src) return tagErrorHtml(tagText, 'instructions needs a src attribute');
-    if (el.attributes.length > 1) return tagErrorHtml(tagText, 'instructions takes only src');
-    return '<hideable show="show instructions" hide="hide instructions">'
+    const visible = el.hasAttribute('visible');
+    if (el.attributes.length > (visible ? 2 : 1)) {
+      return tagErrorHtml(tagText, 'instructions takes only src and visible');
+    }
+    return `<hideable${visible ? ' visible' : ''}`
+      + ' show="show instructions" hide="hide instructions">'
       + `<include src="help/${src}.md"></include></hideable>`;
   });
 }

@@ -122,10 +122,20 @@ function createSyllablePlayer({ onPlay, toneonly = false } = {}) {
   // entry (cursor untouched) lets the learner edit and replay without
   // clicking back into the box each time.
   playButton.addEventListener('mousedown', (e) => e.preventDefault());
-  playButton.addEventListener('click', onPlay || (() => {
+  const play = onPlay || (() => {
     const value = entry.getValue();
     if (value !== null) playSyllable(value);
-  }));
+  });
+  playButton.addEventListener('click', () => {
+    if (playButton.getAttribute('aria-disabled') !== 'true') play();
+  });
+
+  // aria-disabled rather than disabled: a disabled button gets no
+  // mousedown, so the handler above couldn't keep focus in the entry.
+  function holdPlay(held, title) {
+    playButton.setAttribute('aria-disabled', String(held));
+    playButton.title = held ? title : 'play';
+  }
 
   const row = document.createElement('div');
   row.className = 'player-row';
@@ -144,11 +154,11 @@ function createSyllablePlayer({ onPlay, toneonly = false } = {}) {
     getText: entry.getText,
     setDisabled(disabled) {
       entry.setDisabled(disabled);
-      playButton.disabled = disabled;
+      holdPlay(disabled, '');
     },
     // Just ▶, for a quiz that holds it back until an answer is checked.
     setPlayDisabled(disabled) {
-      playButton.disabled = disabled;
+      holdPlay(disabled, 'play disabled - check answer first');
     },
   };
 }

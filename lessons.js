@@ -219,6 +219,7 @@ function createDictationQuiz(syllables, { toneonly = false, noauralcues = false 
   // so nothing moves when the real one arrives.
   const placeholder = createListenButton('', { showIcon: true });
   placeholder.element.disabled = true;
+  placeholder.element.removeAttribute('title');
   listenSlot.append(placeholder.element);
   answerPlayer.setDisabled(true);
   checkButton.disabled = true;

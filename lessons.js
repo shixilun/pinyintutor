@@ -764,17 +764,9 @@ function readInitialFinalAttrs(el, tag) {
 //
 // The rows last until the learner deletes them: leaving the section and
 // coming back (say, after failing a quiz on what they'd practiced) brings
-// back the very same widget, rows, order, dropdowns and all, rather
-// than a fresh one. kept holds the section's built widgets in page order;
-// n is this tag's place among the section's <initialfinal> tags. A bare
-// fresh attribute (<initialfinal fresh ...>) opts out: that widget starts
-// over every time the section is shown, e.g. a how-to demo.
-function hydrateInitialFinal(el, kept, n) {
-  const fresh = el.hasAttribute('fresh');
-  if (kept[n] && !fresh) {
-    el.replaceWith(kept[n]);
-    return;
-  }
+// back the very same widget, rows, order, dropdowns and all (see
+// keepWidget; fresh opts out).
+function hydrateInitialFinal(el) {
   const attrs = readInitialFinalAttrs(el, 'initialfinal');
   if (!attrs) return;
   const { initials, finalsFor } = attrs;
@@ -878,7 +870,7 @@ function hydrateInitialFinal(el, kept, n) {
   element.className = 'initial-final';
   element.append(choice, rows);
   el.replaceWith(element);
-  if (!fresh) kept[n] = element;
+  return element;
 }
 
 // <ifspelltest i="d t" f="you wei"></ifspelltest> — a spelling quiz on
@@ -978,6 +970,7 @@ function hydrateIfSpellTest(el) {
   element.append(question, nextButton, score.element);
   keepEntryFocus(element, player);
   el.replaceWith(element);
+  return element;
 }
 
 // <initialtest i="z c s" f="a e ai"></initialtest> — a quiz on
@@ -1099,6 +1092,7 @@ function hydrateInitialTest(el) {
   el.replaceWith(element);
 
   nextQuestion();
+  return element;
 }
 
 // <dictation syl="pā tā" rawsyl="yi wu yu"></dictation> — a dictation quiz
@@ -1156,6 +1150,7 @@ function hydrateDictation(el, namedSets) {
     noauralcues: el.hasAttribute('noauralcues'),
   });
   el.replaceWith(quiz.element);
+  return quiz.element;
 }
 
 // Separate from the pinyin audioCache in script.js, since these are
@@ -1357,9 +1352,28 @@ function labelEnd(li) {
   return null;
 }
 
+// A widget the learner sets up (rows made, a quiz part way through) stays
+// as they left it when they leave the section and come back: the very
+// same element the tag built last time goes back in its place, instead
+// of a new one. kept holds a section's built widgets of one kind in page
+// order; n is this tag's place among the section's tags of that kind.
+// build is the tag's hydrate function, which returns the element it built
+// (nothing on a tag error, so an error is rebuilt each time). A bare
+// fresh attribute opts out: that widget starts over every time the
+// section is shown, e.g. a how-to demo.
+function keepWidget(el, kept, n, build) {
+  const fresh = el.hasAttribute('fresh');
+  if (kept[n] && !fresh) {
+    el.replaceWith(kept[n]);
+    return;
+  }
+  const element = build(el);
+  if (element && !fresh) kept[n] = element;
+}
+
 // kept is the section's store of what outlives leaving it, the same object
-// every time the section is shown: kept.initialfinal its built widgets
-// (see hydrateInitialFinal), kept.hideable its shown/hidden states (see
+// every time the section is shown: built widgets per kind (see
+// keepWidget) and kept.hideable, its shown/hidden states (see
 // hydrateHideable).
 function hydratePage(root, namedSets, kept) {
   root.querySelectorAll('py').forEach(hydratePy);
@@ -1377,10 +1391,14 @@ function hydratePage(root, namedSets, kept) {
   root.querySelectorAll('syllableplayer').forEach(hydrateSyllablePlayer);
   root.querySelectorAll('listen').forEach(hydrateListen);
   root.querySelectorAll('tonerows').forEach(hydrateToneRows);
-  root.querySelectorAll('initialfinal').forEach((el, n) => hydrateInitialFinal(el, kept.initialfinal, n));
-  root.querySelectorAll('ifspelltest').forEach(hydrateIfSpellTest);
-  root.querySelectorAll('initialtest').forEach(hydrateInitialTest);
-  root.querySelectorAll('dictation').forEach((el) => hydrateDictation(el, namedSets));
+  root.querySelectorAll('initialfinal')
+    .forEach((el, n) => keepWidget(el, kept.initialfinal, n, hydrateInitialFinal));
+  root.querySelectorAll('ifspelltest')
+    .forEach((el, n) => keepWidget(el, kept.ifspelltest, n, hydrateIfSpellTest));
+  root.querySelectorAll('initialtest')
+    .forEach((el, n) => keepWidget(el, kept.initialtest, n, hydrateInitialTest));
+  root.querySelectorAll('dictation')
+    .forEach((el, n) => keepWidget(el, kept.dictation, n, (tag) => hydrateDictation(tag, namedSets)));
   root.querySelectorAll('hideable').forEach((el, n) => hydrateHideable(el, kept.hideable, n));
   root.querySelectorAll('labeledlist').forEach(hydrateLabeledList);
 }
@@ -1622,9 +1640,20 @@ function saveScrollPosition(content) {
   if (activePageItem) scrollPositions.set(activePageItem, content.parentElement.scrollTop);
 }
 
+// Each section's last-focused element, keyed the same way, so coming back
+// to a quiz part way through puts the cursor back in its answer box (the
+// box keeps its own cursor position). Only a kept widget (see keepWidget)
+// is the same element on return, so anything else is skipped.
+const lastFocus = new WeakMap();
+
+function restoreFocus(content, pageItem) {
+  const el = lastFocus.get(pageItem);
+  if (el && content.contains(el)) el.focus({ preventScroll: true });
+}
+
 function renderPageList(pageList, content, topic) {
   topic.pages.forEach((page) => {
-    const kept = { initialfinal: [], hideable: [] };
+    const kept = { initialfinal: [], ifspelltest: [], initialtest: [], dictation: [], hideable: [] };
     const pageItem = document.createElement('div');
     pageItem.className = 'lessons-page';
     pageItem.textContent = page.title;
@@ -1634,6 +1663,7 @@ function renderPageList(pageList, content, topic) {
       hydratePage(content, topic.namedSets, kept);
       setActivePage(pageItem);
       content.parentElement.scrollTop = scrollPositions.get(pageItem) ?? 0;
+      restoreFocus(content, pageItem);
     });
     pageList.appendChild(pageItem);
   });
@@ -1712,6 +1742,9 @@ function createLessonsPanel() {
   const content = document.createElement('div');
   content.className = 'lessons-content';
   contentPanel.append(content);
+  content.addEventListener('focusin', (e) => {
+    if (activePageItem) lastFocus.set(activePageItem, e.target);
+  });
 
   let opened = false;
   toggle.addEventListener('click', () => {

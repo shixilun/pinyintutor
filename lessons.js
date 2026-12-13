@@ -167,6 +167,42 @@ function shuffle(list) {
 // With noauralcues, ▶ stays greyed out until the answer is checked (a
 // valid one, the same click that reveals the syllable), so the learner
 // commits by ear first and can compare afterwards.
+// The score line shared by every quiz: "Score: 3/5 (60%)" and a small ↺
+// that starts the whole quiz over, so a learner can go for a streak. It
+// zeroes state.correct and state.total, then calls the quiz's restart(),
+// which puts everything else back as it was on arrival (fresh drawing
+// bag included). Greyed out while the score is 0/0.
+function createScoreLine(state, restart) {
+  const text = document.createElement('span');
+
+  const reset = document.createElement('button');
+  reset.type = 'button';
+  reset.className = 'quiz-score-reset';
+  reset.textContent = '↺';
+  reset.title = 'start over';
+  reset.setAttribute('aria-label', 'start over');
+
+  const element = document.createElement('div');
+  element.className = 'quiz-score';
+  element.append(text, reset);
+
+  function update() {
+    const pct = state.total ? Math.round((state.correct / state.total) * 100) : 0;
+    text.textContent = `Score: ${state.correct}/${state.total} (${pct}%)`;
+    reset.disabled = state.total === 0;
+  }
+
+  reset.addEventListener('click', () => {
+    state.correct = 0;
+    state.total = 0;
+    restart();
+    update();
+  });
+
+  update();
+  return { element, update };
+}
+
 function createDictationQuiz(syllables, { toneonly = false, noauralcues = false } = {}) {
   const state = { pool: [...syllables], bag: [], current: null, scored: false, correct: 0, total: 0 };
 
@@ -186,16 +222,8 @@ function createDictationQuiz(syllables, { toneonly = false, noauralcues = false 
 
   const nextButton = document.createElement('button');
   nextButton.type = 'button';
-  // "First" until the first question is loaded, "Next" from then on.
-  nextButton.textContent = 'Try First Syllable';
 
-  const score = document.createElement('div');
-  score.className = 'quiz-score';
-
-  function updateScore() {
-    const pct = state.total ? Math.round((state.correct / state.total) * 100) : 0;
-    score.textContent = `Score: ${state.correct}/${state.total} (${pct}%)`;
-  }
+  const score = createScoreLine(state, restart);
 
   function nextQuestion() {
     nextButton.textContent = 'Try Next Syllable';
@@ -215,14 +243,27 @@ function createDictationQuiz(syllables, { toneonly = false, noauralcues = false 
     }
   }
 
-  // Before the first question: a greyed-out speaker in the listen slot,
-  // so nothing moves when the real one arrives.
+  // Before the first question, on arrival and after ↺: a greyed-out
+  // speaker in the listen slot (so nothing moves when the real one
+  // arrives), an empty greyed-out box and a new drawing bag.
   const placeholder = createListenButton('', { showIcon: true });
   placeholder.element.disabled = true;
   placeholder.element.removeAttribute('title');
-  listenSlot.append(placeholder.element);
-  answerPlayer.setDisabled(true);
-  checkButton.disabled = true;
+
+  function restart() {
+    state.bag = [];
+    state.current = null;
+    state.scored = false;
+    // "First" until the first question is loaded, "Next" from then on.
+    nextButton.textContent = 'Try First Syllable';
+    listenButton = null;
+    listenSlot.replaceChildren(placeholder.element);
+    answerPlayer.prime('', 0);
+    answerPlayer.setDisabled(true);
+    checkButton.disabled = true;
+  }
+
+  restart();
 
   checkButton.addEventListener('click', () => {
     if (!state.current) return;
@@ -235,15 +276,13 @@ function createDictationQuiz(syllables, { toneonly = false, noauralcues = false 
     state.scored = true;
     state.total++;
     if (value === state.current) state.correct++;
-    updateScore();
+    score.update();
   });
 
   nextButton.addEventListener('click', nextQuestion);
 
-  element.append(listenSlot, answerPlayer.element, checkButton, nextButton, score);
+  element.append(listenSlot, answerPlayer.element, checkButton, nextButton, score.element);
   keepEntryFocus(element, answerPlayer);
-
-  updateScore();
 
   return { element };
 }
@@ -880,15 +919,21 @@ function hydrateIfSpellTest(el) {
 
   const nextButton = document.createElement('button');
   nextButton.type = 'button';
-  // "First" until the first question is loaded, "Next" from then on.
-  nextButton.textContent = 'Try First Syllable';
 
-  const score = document.createElement('div');
-  score.className = 'quiz-score';
+  const score = createScoreLine(state, restart);
 
-  function updateScore() {
-    const pct = state.total ? Math.round((state.correct / state.total) * 100) : 0;
-    score.textContent = `Score: ${state.correct}/${state.total} (${pct}%)`;
+  // Before the first question, on arrival and after ↺: initial and final
+  // blank, the answer box empty and greyed out, a new drawing bag.
+  function restart() {
+    state.bag = [];
+    state.current = null;
+    state.scored = false;
+    // "First" until the first question is loaded, "Next" from then on.
+    nextButton.textContent = 'Try First Syllable';
+    initialCell.textContent = '';
+    finalCell.textContent = '';
+    player.prime('', 0);
+    player.setDisabled(true);
   }
 
   function nextQuestion() {
@@ -920,22 +965,19 @@ function hydrateIfSpellTest(el) {
       state.scored = true;
       state.total++;
       if (right) state.correct++;
-      updateScore();
+      score.update();
     }
   }
 
-  // Before the first question the answer box and ▶ are greyed out.
-  player.setDisabled(true);
+  restart();
 
   nextButton.addEventListener('click', nextQuestion);
 
   const element = document.createElement('div');
   element.className = 'if-spell-test';
-  element.append(question, nextButton, score);
+  element.append(question, nextButton, score.element);
   keepEntryFocus(element, player);
   el.replaceWith(element);
-
-  updateScore();
 }
 
 // <initialtest i="z c s" f="a e ai"></initialtest> — a quiz on
@@ -1011,12 +1053,12 @@ function hydrateInitialTest(el) {
   nextButton.type = 'button';
   nextButton.textContent = 'Try Next Syllable';
 
-  const score = document.createElement('div');
-  score.className = 'quiz-score';
+  const score = createScoreLine(state, restart);
 
-  function updateScore() {
-    const pct = state.total ? Math.round((state.correct / state.total) * 100) : 0;
-    score.textContent = `Score: ${state.correct}/${state.total} (${pct}%)`;
+  // ↺ gives every group a new drawing bag. There's no blank state to go
+  // back to (a question is always on screen), so the current one stays.
+  function restart() {
+    quizGroups.forEach((group) => { group.bag = []; });
   }
 
   function setMark(initial, text, kind) {
@@ -1045,7 +1087,7 @@ function hydrateInitialTest(el) {
     setMark(state.current.initial, '✓', 'right');
     if (initial === state.current.initial) state.correct++;
     else setMark(initial, '✗', 'wrong');
-    updateScore();
+    score.update();
   }
 
   nextButton.addEventListener('click', nextQuestion);
@@ -1053,10 +1095,9 @@ function hydrateInitialTest(el) {
   const element = document.createElement('div');
   element.className = 'initial-test';
   if (suffixLine) element.append(suffixLine);
-  element.append(listenSlot, choices, nextButton, score);
+  element.append(listenSlot, choices, nextButton, score.element);
   el.replaceWith(element);
 
-  updateScore();
   nextQuestion();
 }
 

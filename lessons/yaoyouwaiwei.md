@@ -10,15 +10,18 @@ The syllables <py>wai</py> and <py>wei</py> are just the syllables
 
 <tonerows rawsyl="wai wei"></tonerows>
 
-## Listening Practice
+## Identifying Tones
 
-Click on the long button below to hear a syllable.  Type the
-_pinyin_ for what you hear in the box.  Click on the small
-speaker button to hear what you've typed.  When you are satisfied that
-you've entered the correct answer, click on the button labeled "check
-answer"; the speaker symbol on the long button will change and reveal
-the correct answer.  Click on the button labeled "try next syllable"
-to hear the next syllable.  A running score will be kept for you; you
-can quit at any time.
+Here you can practice identifying the four tones of the finals <py>yao you wai wei</py>.
+
+<dictation toneonly noauralcues rawsyl="yao you wai wei"></dictation>
+
+<instructions src="tones-harder"></instructions>
+
+## Identifying Syllables
+
+Here you can practice identifying the syllables <py>yao you wai wei</py> in the four tones.
 
 <dictation rawsyl="yao you wai wei"></dictation>
+
+<instructions src="dictation"></instructions>

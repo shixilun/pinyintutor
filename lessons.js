@@ -1194,7 +1194,9 @@ function hydrateEg(el) {
   }
   const span = document.createElement('span');
   span.className = 'eg';
-  span.textContent = el.textContent;
+  // Moved, not copied as text, so inline markup inside survives (e.g. a
+  // <span style="visibility: hidden"> that pads a cell for alignment).
+  span.append(...el.childNodes);
   span.tabIndex = 0;
   span.setAttribute('role', 'button');
   span.addEventListener('click', () => playEgSound(src));
